@@ -1,0 +1,265 @@
+/local/s5028140/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/local/s5028140/code/UnCRtainTS/data/dataLoader.py:211: UserWarning: Randomly sampling targets, but remember to change seed if desiring different samples across models!
+  warnings.warn(f'Randomly sampling targets, but remember to change seed if desiring different samples across models!')
+Namespace(model='uncrtaints', experiment_name='gateC_diag_bn', res_dir='./results', plot_every=-1, export_every=-1, resume_at=0, encoder_widths=[128], decoder_widths=[128, 128, 128, 128, 128], out_conv=[26], mean_nonLinearity=True, var_nonLinearity='softplus', agg_mode='att_group', encoder_norm='group', decoder_norm='batch', block_type='mbconv', padding_mode='reflect', pad_value=0, n_head=16, d_model=256, positional_encoding=True, d_k=4, low_res_size=32, use_v=False, num_workers=20, rdm_seed=1, device='cuda', display_step=10, loss='MGNLL', resume_from=False, unfreeze_after=1, epochs=2, batch_size=1, chunk_size=None, lr=0.0001, gamma=1.0, val_every=1, val_after=0, use_sar=True, pretrain=False, input_t=3, ref_date='2014-04-03', sample_type='cloudy_cloudfree', vary_samples=True, min_cov=0.0, max_cov=1.0, root1='/local/s5028140/data/SEN12MSCRTS', root2='/local/s5028140/data/SEN12MSCRTS', root3='/home/data/SEN12MSCR', precomputed='/home/code/UnCRtainTS/util/precomputed', region='asiaWest', eval_region='asiaWest', max_samples_count=64, max_samples_frac=1.0, profile=False, trained_checkp='/local/s5028140/ckpt/model.pth.tar', covmode='diag', scale_by=10.0, cov_init_sigma=0.05, cov_init_scale=0.01, cov_lr_mult=1.0, grad_clip=1.0, beta_nll=0.0, mean_only_epochs=0, bn_eval=True, separate_out=False, weight_folder='./results', use_custom=False, load_config='', pid=2272821)
+
+Data pairings are computed on the fly. Note. Pre-computing may speed up data loading
+
+Processing paths for train split of region asiaWest
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 35246.25it/s]
+  0%|          | 0/14 [00:00<?, ?it/s]100%|██████████| 14/14 [00:00<00:00, 299593.14it/s]
+  0%|          | 0/21 [00:00<?, ?it/s] 24%|██▍       | 5/21 [00:00<00:00, 28.90it/s] 43%|████▎     | 9/21 [00:00<00:00, 23.80it/s] 57%|█████▋    | 12/21 [00:00<00:00, 20.41it/s]100%|██████████| 21/21 [00:00<00:00, 38.12it/s]
+  0%|          | 0/17 [00:00<?, ?it/s] 47%|████▋     | 8/17 [00:00<00:00, 41.47it/s] 76%|███████▋  | 13/17 [00:00<00:00, 32.30it/s]100%|██████████| 17/17 [00:00<00:00, 27.63it/s]100%|██████████| 17/17 [00:00<00:00, 29.83it/s]
+
+Data pairings are computed on the fly. Note. Pre-computing may speed up data loading
+
+Processing paths for val split of region asiaWest
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 59074.70it/s]
+  0%|          | 0/14 [00:00<?, ?it/s] 79%|███████▊  | 11/14 [00:00<00:00, 60.17it/s]100%|██████████| 14/14 [00:00<00:00, 76.52it/s]
+  0%|          | 0/21 [00:00<?, ?it/s]100%|██████████| 21/21 [00:00<00:00, 381300.36it/s]
+  0%|          | 0/17 [00:00<?, ?it/s]100%|██████████| 17/17 [00:00<00:00, 352985.98it/s]
+
+Data pairings are computed on the fly. Note. Pre-computing may speed up data loading
+
+Processing paths for test split of region asiaWest
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 71089.90it/s]
+  0%|          | 0/14 [00:00<?, ?it/s] 43%|████▎     | 6/14 [00:00<00:00, 22.67it/s]100%|██████████| 14/14 [00:00<00:00, 52.87it/s]
+  0%|          | 0/21 [00:00<?, ?it/s]100%|██████████| 21/21 [00:00<00:00, 421437.24it/s]
+  0%|          | 0/17 [00:00<?, ?it/s]100%|██████████| 17/17 [00:00<00:00, 405131.64it/s]
+Train 64, Val 64, Test 64
+
+
+Trainable layers:
+	netG.in_conv.conv.conv.0.weight
+	netG.in_conv.conv.conv.0.bias
+	netG.in_conv.conv.conv.1.weight
+	netG.in_conv.conv.conv.1.bias
+	netG.in_block.0.conv.norm.weight
+	netG.in_block.0.conv.norm.bias
+	netG.in_block.0.conv.fn.0.weight
+	netG.in_block.0.conv.fn.1.weight
+	netG.in_block.0.conv.fn.1.bias
+	netG.in_block.0.conv.fn.3.weight
+	netG.in_block.0.conv.fn.4.weight
+	netG.in_block.0.conv.fn.4.bias
+	netG.in_block.0.conv.fn.6.fc.0.weight
+	netG.in_block.0.conv.fn.6.fc.2.weight
+	netG.in_block.0.conv.fn.7.weight
+	netG.in_block.0.conv.fn.8.weight
+	netG.in_block.0.conv.fn.8.bias
+	netG.temporal_encoder.inconv.weight
+	netG.temporal_encoder.inconv.bias
+	netG.temporal_encoder.attention_heads.Q
+	netG.temporal_encoder.attention_heads.fc1_k.weight
+	netG.temporal_encoder.attention_heads.fc1_k.bias
+	netG.temporal_encoder.in_norm.weight
+	netG.temporal_encoder.in_norm.bias
+	netG.out_block.0.conv.norm.weight
+	netG.out_block.0.conv.norm.bias
+	netG.out_block.0.conv.fn.0.weight
+	netG.out_block.0.conv.fn.1.weight
+	netG.out_block.0.conv.fn.1.bias
+	netG.out_block.0.conv.fn.3.weight
+	netG.out_block.0.conv.fn.4.weight
+	netG.out_block.0.conv.fn.4.bias
+	netG.out_block.0.conv.fn.6.fc.0.weight
+	netG.out_block.0.conv.fn.6.fc.2.weight
+	netG.out_block.0.conv.fn.7.weight
+	netG.out_block.0.conv.fn.8.weight
+	netG.out_block.0.conv.fn.8.bias
+	netG.out_block.1.conv.norm.weight
+	netG.out_block.1.conv.norm.bias
+	netG.out_block.1.conv.fn.0.weight
+	netG.out_block.1.conv.fn.1.weight
+	netG.out_block.1.conv.fn.1.bias
+	netG.out_block.1.conv.fn.3.weight
+	netG.out_block.1.conv.fn.4.weight
+	netG.out_block.1.conv.fn.4.bias
+	netG.out_block.1.conv.fn.6.fc.0.weight
+	netG.out_block.1.conv.fn.6.fc.2.weight
+	netG.out_block.1.conv.fn.7.weight
+	netG.out_block.1.conv.fn.8.weight
+	netG.out_block.1.conv.fn.8.bias
+	netG.out_block.2.conv.norm.weight
+	netG.out_block.2.conv.norm.bias
+	netG.out_block.2.conv.fn.0.weight
+	netG.out_block.2.conv.fn.1.weight
+	netG.out_block.2.conv.fn.1.bias
+	netG.out_block.2.conv.fn.3.weight
+	netG.out_block.2.conv.fn.4.weight
+	netG.out_block.2.conv.fn.4.bias
+	netG.out_block.2.conv.fn.6.fc.0.weight
+	netG.out_block.2.conv.fn.6.fc.2.weight
+	netG.out_block.2.conv.fn.7.weight
+	netG.out_block.2.conv.fn.8.weight
+	netG.out_block.2.conv.fn.8.bias
+	netG.out_block.3.conv.norm.weight
+	netG.out_block.3.conv.norm.bias
+	netG.out_block.3.conv.fn.0.weight
+	netG.out_block.3.conv.fn.1.weight
+	netG.out_block.3.conv.fn.1.bias
+	netG.out_block.3.conv.fn.3.weight
+	netG.out_block.3.conv.fn.4.weight
+	netG.out_block.3.conv.fn.4.bias
+	netG.out_block.3.conv.fn.6.fc.0.weight
+	netG.out_block.3.conv.fn.6.fc.2.weight
+	netG.out_block.3.conv.fn.7.weight
+	netG.out_block.3.conv.fn.8.weight
+	netG.out_block.3.conv.fn.8.bias
+	netG.out_block.4.conv.norm.weight
+	netG.out_block.4.conv.norm.bias
+	netG.out_block.4.conv.fn.0.weight
+	netG.out_block.4.conv.fn.1.weight
+	netG.out_block.4.conv.fn.1.bias
+	netG.out_block.4.conv.fn.3.weight
+	netG.out_block.4.conv.fn.4.weight
+	netG.out_block.4.conv.fn.4.bias
+	netG.out_block.4.conv.fn.6.fc.0.weight
+	netG.out_block.4.conv.fn.6.fc.2.weight
+	netG.out_block.4.conv.fn.7.weight
+	netG.out_block.4.conv.fn.8.weight
+	netG.out_block.4.conv.fn.8.bias
+	netG.out_conv.conv.conv.0.weight
+	netG.out_conv.conv.conv.0.bias
+
+Initializing weights randomly.
+Loading weights from (pre-)trained checkpoint /local/s5028140/ckpt/model.pth.tar
+The new and the (pre-)trained model architectures are not identical.
+
+
+Froze these layers: ['in_conv.conv.conv.0.weight', 'in_conv.conv.conv.0.bias', 'in_conv.conv.conv.1.weight', 'in_conv.conv.conv.1.bias', 'temporal_encoder.inconv.weight', 'temporal_encoder.inconv.bias', 'temporal_encoder.attention_heads.Q', 'temporal_encoder.attention_heads.fc1_k.weight', 'temporal_encoder.attention_heads.fc1_k.bias', 'temporal_encoder.in_norm.weight', 'temporal_encoder.in_norm.bias']
+
+Train these layers: ['in_block.0.conv.norm.weight', 'in_block.0.conv.norm.bias', 'in_block.0.conv.fn.0.weight', 'in_block.0.conv.fn.1.weight', 'in_block.0.conv.fn.1.bias', 'in_block.0.conv.fn.3.weight', 'in_block.0.conv.fn.4.weight', 'in_block.0.conv.fn.4.bias', 'in_block.0.conv.fn.6.fc.0.weight', 'in_block.0.conv.fn.6.fc.2.weight', 'in_block.0.conv.fn.7.weight', 'in_block.0.conv.fn.8.weight', 'in_block.0.conv.fn.8.bias', 'out_block.0.conv.norm.weight', 'out_block.0.conv.norm.bias', 'out_block.0.conv.norm.running_mean', 'out_block.0.conv.norm.running_var', 'out_block.0.conv.norm.num_batches_tracked', 'out_block.0.conv.fn.0.weight', 'out_block.0.conv.fn.1.weight', 'out_block.0.conv.fn.1.bias', 'out_block.0.conv.fn.1.running_mean', 'out_block.0.conv.fn.1.running_var', 'out_block.0.conv.fn.1.num_batches_tracked', 'out_block.0.conv.fn.3.weight', 'out_block.0.conv.fn.4.weight', 'out_block.0.conv.fn.4.bias', 'out_block.0.conv.fn.4.running_mean', 'out_block.0.conv.fn.4.running_var', 'out_block.0.conv.fn.4.num_batches_tracked', 'out_block.0.conv.fn.6.fc.0.weight', 'out_block.0.conv.fn.6.fc.2.weight', 'out_block.0.conv.fn.7.weight', 'out_block.0.conv.fn.8.weight', 'out_block.0.conv.fn.8.bias', 'out_block.0.conv.fn.8.running_mean', 'out_block.0.conv.fn.8.running_var', 'out_block.0.conv.fn.8.num_batches_tracked', 'out_block.1.conv.norm.weight', 'out_block.1.conv.norm.bias', 'out_block.1.conv.norm.running_mean', 'out_block.1.conv.norm.running_var', 'out_block.1.conv.norm.num_batches_tracked', 'out_block.1.conv.fn.0.weight', 'out_block.1.conv.fn.1.weight', 'out_block.1.conv.fn.1.bias', 'out_block.1.conv.fn.1.running_mean', 'out_block.1.conv.fn.1.running_var', 'out_block.1.conv.fn.1.num_batches_tracked', 'out_block.1.conv.fn.3.weight', 'out_block.1.conv.fn.4.weight', 'out_block.1.conv.fn.4.bias', 'out_block.1.conv.fn.4.running_mean', 'out_block.1.conv.fn.4.running_var', 'out_block.1.conv.fn.4.num_batches_tracked', 'out_block.1.conv.fn.6.fc.0.weight', 'out_block.1.conv.fn.6.fc.2.weight', 'out_block.1.conv.fn.7.weight', 'out_block.1.conv.fn.8.weight', 'out_block.1.conv.fn.8.bias', 'out_block.1.conv.fn.8.running_mean', 'out_block.1.conv.fn.8.running_var', 'out_block.1.conv.fn.8.num_batches_tracked', 'out_block.2.conv.norm.weight', 'out_block.2.conv.norm.bias', 'out_block.2.conv.norm.running_mean', 'out_block.2.conv.norm.running_var', 'out_block.2.conv.norm.num_batches_tracked', 'out_block.2.conv.fn.0.weight', 'out_block.2.conv.fn.1.weight', 'out_block.2.conv.fn.1.bias', 'out_block.2.conv.fn.1.running_mean', 'out_block.2.conv.fn.1.running_var', 'out_block.2.conv.fn.1.num_batches_tracked', 'out_block.2.conv.fn.3.weight', 'out_block.2.conv.fn.4.weight', 'out_block.2.conv.fn.4.bias', 'out_block.2.conv.fn.4.running_mean', 'out_block.2.conv.fn.4.running_var', 'out_block.2.conv.fn.4.num_batches_tracked', 'out_block.2.conv.fn.6.fc.0.weight', 'out_block.2.conv.fn.6.fc.2.weight', 'out_block.2.conv.fn.7.weight', 'out_block.2.conv.fn.8.weight', 'out_block.2.conv.fn.8.bias', 'out_block.2.conv.fn.8.running_mean', 'out_block.2.conv.fn.8.running_var', 'out_block.2.conv.fn.8.num_batches_tracked', 'out_block.3.conv.norm.weight', 'out_block.3.conv.norm.bias', 'out_block.3.conv.norm.running_mean', 'out_block.3.conv.norm.running_var', 'out_block.3.conv.norm.num_batches_tracked', 'out_block.3.conv.fn.0.weight', 'out_block.3.conv.fn.1.weight', 'out_block.3.conv.fn.1.bias', 'out_block.3.conv.fn.1.running_mean', 'out_block.3.conv.fn.1.running_var', 'out_block.3.conv.fn.1.num_batches_tracked', 'out_block.3.conv.fn.3.weight', 'out_block.3.conv.fn.4.weight', 'out_block.3.conv.fn.4.bias', 'out_block.3.conv.fn.4.running_mean', 'out_block.3.conv.fn.4.running_var', 'out_block.3.conv.fn.4.num_batches_tracked', 'out_block.3.conv.fn.6.fc.0.weight', 'out_block.3.conv.fn.6.fc.2.weight', 'out_block.3.conv.fn.7.weight', 'out_block.3.conv.fn.8.weight', 'out_block.3.conv.fn.8.bias', 'out_block.3.conv.fn.8.running_mean', 'out_block.3.conv.fn.8.running_var', 'out_block.3.conv.fn.8.num_batches_tracked', 'out_block.4.conv.norm.weight', 'out_block.4.conv.norm.bias', 'out_block.4.conv.norm.running_mean', 'out_block.4.conv.norm.running_var', 'out_block.4.conv.norm.num_batches_tracked', 'out_block.4.conv.fn.0.weight', 'out_block.4.conv.fn.1.weight', 'out_block.4.conv.fn.1.bias', 'out_block.4.conv.fn.1.running_mean', 'out_block.4.conv.fn.1.running_var', 'out_block.4.conv.fn.1.num_batches_tracked', 'out_block.4.conv.fn.3.weight', 'out_block.4.conv.fn.4.weight', 'out_block.4.conv.fn.4.bias', 'out_block.4.conv.fn.4.running_mean', 'out_block.4.conv.fn.4.running_var', 'out_block.4.conv.fn.4.num_batches_tracked', 'out_block.4.conv.fn.6.fc.0.weight', 'out_block.4.conv.fn.6.fc.2.weight', 'out_block.4.conv.fn.7.weight', 'out_block.4.conv.fn.8.weight', 'out_block.4.conv.fn.8.bias', 'out_block.4.conv.fn.8.running_mean', 'out_block.4.conv.fn.8.running_var', 'out_block.4.conv.fn.8.num_batches_tracked', 'out_conv.conv.conv.0.weight', 'out_conv.conv.conv.0.bias']
+TOTAL TRAINABLE PARAMETERS: 570010
+
+BaseModel(
+  (netG): UNCRTAINTS(
+    (in_conv): ConvBlock(
+      (conv): ConvLayer(
+        (conv): Sequential(
+          (0): Conv2d(15, 128, kernel_size=(1, 1), stride=(1, 1), padding_mode=reflect)
+          (1): GroupNorm(4, 128, eps=1e-05, affine=True, bias=True)
+          (2): ReLU()
+        )
+      )
+    )
+    (in_block): ModuleList(
+      (0): MBConv(
+        (conv): PreNorm(
+          (norm): GroupNorm(4, 128, eps=1e-05, affine=True, bias=True)
+          (fn): Sequential(
+            (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (1): GroupNorm(4, 256, eps=1e-05, affine=True, bias=True)
+            (2): GELU(approximate='none')
+            (3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=256, bias=False, padding_mode=reflect)
+            (4): GroupNorm(4, 256, eps=1e-05, affine=True, bias=True)
+            (5): GELU(approximate='none')
+            (6): SE(
+              (avg_pool): AdaptiveAvgPool2d(output_size=1)
+              (fc): Sequential(
+                (0): Linear(in_features=256, out_features=32, bias=False)
+                (1): GELU(approximate='none')
+                (2): Linear(in_features=32, out_features=256, bias=False)
+                (3): Sigmoid()
+              )
+            )
+            (7): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (8): GroupNorm(4, 128, eps=1e-05, affine=True, bias=True)
+          )
+        )
+      )
+    )
+    (temporal_encoder): LTAE2dtiny(
+      (inconv): Conv1d(128, 256, kernel_size=(1,), stride=(1,))
+      (positional_encoder): PositionalEncoder()
+      (attention_heads): MultiHeadAttentionSmall(
+        (fc1_k): Linear(in_features=256, out_features=64, bias=True)
+        (attention): ScaledDotProductAttentionSmall(
+          (softmax): Softmax(dim=2)
+        )
+      )
+      (in_norm): GroupNorm(16, 128, eps=1e-05, affine=True, bias=True)
+    )
+    (temporal_aggregator): Compact_Temporal_Aggregator(
+      (attn_dropout): Dropout(p=0.1, inplace=False)
+    )
+    (out_block): ModuleList(
+      (0-4): 5 x MBConv(
+        (conv): PreNorm(
+          (norm): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (fn): Sequential(
+            (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+            (2): GELU(approximate='none')
+            (3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=256, bias=False, padding_mode=reflect)
+            (4): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+            (5): GELU(approximate='none')
+            (6): SE(
+              (avg_pool): AdaptiveAvgPool2d(output_size=1)
+              (fc): Sequential(
+                (0): Linear(in_features=256, out_features=32, bias=False)
+                (1): GELU(approximate='none')
+                (2): Linear(in_features=32, out_features=256, bias=False)
+                (3): Sigmoid()
+              )
+            )
+            (7): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (8): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+      )
+    )
+    (out_conv): ConvBlock(
+      (conv): ConvLayer(
+        (conv): Sequential(
+          (0): Conv2d(128, 26, kernel_size=(1, 1), stride=(1, 1), padding_mode=reflect)
+        )
+      )
+    )
+  )
+)
+
+EPOCH 1/2
+  0%|          | 0/64 [00:00<?, ?it/s]/local/s5028140/venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+/local/s5028140/venv/lib/python3.12/site-packages/torch/autograd/graph.py:1113: UserWarning: adaptive_max_pool2d_backward_cuda does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True, warn_only=True)'. You can file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:220.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+  2%|▏         | 1/64 [00:38<40:37, 38.69s/it]  3%|▎         | 2/64 [00:38<16:37, 16.09s/it]  5%|▍         | 3/64 [00:53<15:40, 15.42s/it]  6%|▋         | 4/64 [00:55<10:01, 10.02s/it]  8%|▊         | 5/64 [00:55<06:22,  6.49s/it]  9%|▉         | 6/64 [00:57<04:42,  4.88s/it] 11%|█         | 7/64 [00:57<03:11,  3.36s/it] 12%|█▎        | 8/64 [00:57<02:12,  2.36s/it] 14%|█▍        | 9/64 [00:58<01:39,  1.80s/it] 16%|█▌        | 10/64 [00:58<01:11,  1.32s/it] 17%|█▋        | 11/64 [00:59<01:02,  1.18s/it] 19%|█▉        | 12/64 [00:59<00:46,  1.11it/s] 20%|██        | 13/64 [00:59<00:35,  1.43it/s] 22%|██▏       | 14/64 [01:00<00:27,  1.79it/s] 23%|██▎       | 15/64 [01:00<00:22,  2.17it/s] 25%|██▌       | 16/64 [01:00<00:18,  2.55it/s] 27%|██▋       | 17/64 [01:00<00:16,  2.90it/s] 28%|██▊       | 18/64 [01:01<00:14,  3.14it/s] 30%|██▉       | 19/64 [01:01<00:13,  3.38it/s] 31%|███▏      | 20/64 [01:01<00:12,  3.60it/s] 33%|███▎      | 21/64 [01:02<00:18,  2.26it/s] 34%|███▍      | 22/64 [01:02<00:16,  2.59it/s] 36%|███▌      | 23/64 [01:17<03:17,  4.81s/it] 38%|███▊      | 24/64 [01:19<02:39,  3.98s/it] 39%|███▉      | 25/64 [01:20<01:55,  2.97s/it] 41%|████      | 26/64 [01:46<06:17,  9.94s/it] 42%|████▏     | 27/64 [01:46<04:19,  7.02s/it] 44%|████▍     | 28/64 [01:47<02:59,  4.99s/it] 45%|████▌     | 29/64 [01:50<02:32,  4.36s/it] 47%|████▋     | 30/64 [01:50<01:46,  3.12s/it] 48%|████▊     | 31/64 [01:51<01:19,  2.41s/it] 50%|█████     | 32/64 [01:51<00:56,  1.76s/it] 52%|█████▏    | 33/64 [01:51<00:40,  1.30s/it] 53%|█████▎    | 34/64 [01:51<00:29,  1.02it/s] 55%|█████▍    | 35/64 [01:51<00:21,  1.33it/s] 56%|█████▋    | 36/64 [01:52<00:16,  1.68it/s] 58%|█████▊    | 37/64 [01:52<00:13,  2.06it/s] 59%|█████▉    | 38/64 [01:53<00:14,  1.83it/s] 61%|██████    | 39/64 [01:53<00:11,  2.23it/s] 62%|██████▎   | 40/64 [01:53<00:09,  2.62it/s] 64%|██████▍   | 41/64 [01:54<00:10,  2.09it/s] 66%|██████▌   | 42/64 [01:54<00:09,  2.43it/s] 67%|██████▋   | 43/64 [01:54<00:07,  2.81it/s] 69%|██████▉   | 44/64 [01:54<00:06,  3.14it/s] 70%|███████   | 45/64 [01:56<00:13,  1.45it/s] 72%|███████▏  | 46/64 [02:12<01:34,  5.24s/it] 73%|███████▎  | 47/64 [02:12<01:03,  3.74s/it] 75%|███████▌  | 48/64 [02:12<00:42,  2.68s/it] 77%|███████▋  | 49/64 [02:13<00:29,  1.94s/it] 78%|███████▊  | 50/64 [02:13<00:19,  1.42s/it] 80%|███████▉  | 51/64 [02:13<00:14,  1.13s/it] 81%|████████▏ | 52/64 [02:13<00:10,  1.17it/s] 83%|████████▎ | 53/64 [02:14<00:07,  1.51it/s] 84%|████████▍ | 54/64 [02:14<00:05,  1.89it/s] 86%|████████▌ | 55/64 [02:14<00:03,  2.30it/s] 88%|████████▊ | 56/64 [02:14<00:02,  2.72it/s] 89%|████████▉ | 57/64 [02:14<00:02,  3.11it/s] 91%|█████████ | 58/64 [02:15<00:01,  3.46it/s] 92%|█████████▏| 59/64 [02:15<00:01,  3.75it/s] 94%|█████████▍| 60/64 [02:15<00:01,  3.99it/s] 95%|█████████▌| 61/64 [02:16<00:00,  3.31it/s] 97%|█████████▋| 62/64 [02:16<00:00,  3.56it/s] 98%|█████████▊| 63/64 [02:16<00:00,  3.82it/s]100%|██████████| 64/64 [02:16<00:00,  4.03it/s]100%|██████████| 64/64 [02:16<00:00,  2.14s/it]
+Epoch time : 136.8s
+Validation . . . 
+  0%|          | 0/64 [00:00<?, ?it/s]  2%|▏         | 1/64 [00:28<30:26, 29.00s/it]  3%|▎         | 2/64 [00:29<12:42, 12.29s/it]  5%|▍         | 3/64 [01:01<21:42, 21.36s/it]  6%|▋         | 4/64 [01:01<12:58, 12.98s/it]  8%|▊         | 5/64 [01:01<08:12,  8.34s/it]  9%|▉         | 6/64 [01:02<05:21,  5.54s/it] 11%|█         | 7/64 [01:02<03:35,  3.77s/it] 12%|█▎        | 8/64 [01:02<02:26,  2.61s/it] 14%|█▍        | 9/64 [01:02<01:41,  1.84s/it] 16%|█▌        | 10/64 [01:02<01:10,  1.31s/it] 17%|█▋        | 11/64 [01:03<01:01,  1.16s/it] 19%|█▉        | 12/64 [01:03<00:44,  1.18it/s] 20%|██        | 13/64 [01:03<00:32,  1.57it/s] 22%|██▏       | 14/64 [01:03<00:24,  2.07it/s] 23%|██▎       | 15/64 [01:03<00:18,  2.67it/s] 25%|██▌       | 16/64 [01:04<00:14,  3.30it/s] 27%|██▋       | 17/64 [01:04<00:11,  3.92it/s] 28%|██▊       | 18/64 [01:04<00:09,  4.68it/s] 30%|██▉       | 19/64 [01:04<00:08,  5.19it/s] 31%|███▏      | 20/64 [01:04<00:07,  5.79it/s] 33%|███▎      | 21/64 [01:04<00:06,  6.19it/s] 34%|███▍      | 22/64 [01:04<00:06,  6.61it/s] 36%|███▌      | 23/64 [01:50<09:28, 13.87s/it] 38%|███▊      | 24/64 [01:50<06:29,  9.74s/it] 39%|███▉      | 25/64 [01:51<04:27,  6.85s/it] 41%|████      | 26/64 [01:52<03:17,  5.19s/it] 42%|████▏     | 27/64 [01:52<02:15,  3.67s/it] 44%|████▍     | 28/64 [01:52<01:33,  2.61s/it] 45%|████▌     | 29/64 [01:52<01:05,  1.86s/it] 47%|████▋     | 30/64 [01:52<00:45,  1.34s/it] 48%|████▊     | 31/64 [01:52<00:31,  1.03it/s] 50%|█████     | 32/64 [01:53<00:22,  1.40it/s] 52%|█████▏    | 33/64 [01:53<00:16,  1.87it/s] 53%|█████▎    | 34/64 [01:53<00:12,  2.45it/s] 55%|█████▍    | 35/64 [01:53<00:09,  3.14it/s] 56%|█████▋    | 36/64 [01:53<00:07,  3.88it/s] 58%|█████▊    | 37/64 [01:53<00:05,  4.67it/s] 59%|█████▉    | 38/64 [01:53<00:04,  5.41it/s] 61%|██████    | 39/64 [01:53<00:04,  6.13it/s] 62%|██████▎   | 40/64 [01:53<00:03,  6.83it/s] 64%|██████▍   | 41/64 [01:54<00:03,  7.37it/s] 66%|██████▌   | 42/64 [01:54<00:02,  7.80it/s] 67%|██████▋   | 43/64 [02:14<02:09,  6.15s/it] 69%|██████▉   | 44/64 [02:14<01:26,  4.34s/it] 70%|███████   | 45/64 [02:14<00:58,  3.07s/it] 72%|███████▏  | 46/64 [02:18<01:00,  3.34s/it] 75%|███████▌  | 48/64 [02:18<00:29,  1.84s/it] 78%|███████▊  | 50/64 [02:18<00:16,  1.15s/it] 80%|███████▉  | 51/64 [02:20<00:17,  1.35s/it] 83%|████████▎ | 53/64 [02:21<00:09,  1.16it/s] 84%|████████▍ | 54/64 [02:23<00:11,  1.15s/it] 88%|████████▊ | 56/64 [02:23<00:05,  1.33it/s] 91%|█████████ | 58/64 [02:23<00:03,  1.93it/s] 94%|█████████▍| 60/64 [02:23<00:01,  2.65it/s] 97%|█████████▋| 62/64 [02:24<00:00,  3.48it/s] 98%|█████████▊| 63/64 [02:31<00:01,  1.61s/it]100%|██████████| 64/64 [02:31<00:00,  2.37s/it]
+/local/s5028140/code/UnCRtainTS/model/train_reconstruct.py:530: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  plt.legend(loc='upper left')
+Epoch time : 151.7s
+Using training loss as validation loss
+Validation Loss 12.91252376884222
+validation image metrics: {'RMSE': 0.05872352275764568, 'MAE': 0.04502998941461555, 'PSNR': 24.721447378396977, 'SAM': 10.915202528238293, 'SSIM': 0.7368654748424882, 'error': -0.003921051376892136, 'mean se': 0.0035266930135549037, 'mean ae': 0.045029987581074224, 'mean var': 0.003929746872017859, 'UCE SE': 0.04525895044207573, 'AUCE SE': 0.04693226143717766}
+
+Logged validation epoch 1 metrics to path ./results/gateC_diag_bn
+Completed current epoch of experiment gateC_diag_bn.
+
+EPOCH 2/2
+Unfreezing all network layers
+  0%|          | 0/64 [00:00<?, ?it/s]  2%|▏         | 1/64 [00:58<1:00:57, 58.05s/it]  3%|▎         | 2/64 [00:58<24:50, 24.04s/it]    5%|▍         | 3/64 [00:58<13:30, 13.28s/it]  6%|▋         | 4/64 [00:58<08:07,  8.13s/it]  8%|▊         | 5/64 [00:59<05:11,  5.28s/it]  9%|▉         | 6/64 [00:59<03:27,  3.57s/it] 11%|█         | 7/64 [01:00<02:31,  2.66s/it] 12%|█▎        | 8/64 [01:00<01:46,  1.90s/it] 14%|█▍        | 9/64 [01:00<01:15,  1.38s/it] 16%|█▌        | 10/64 [01:01<00:55,  1.03s/it] 17%|█▋        | 11/64 [01:01<00:41,  1.27it/s] 19%|█▉        | 12/64 [01:01<00:32,  1.61it/s] 20%|██        | 13/64 [01:01<00:25,  1.98it/s] 22%|██▏       | 14/64 [01:01<00:21,  2.34it/s] 23%|██▎       | 15/64 [01:02<00:18,  2.71it/s] 25%|██▌       | 16/64 [01:02<00:15,  3.02it/s] 27%|██▋       | 17/64 [01:03<00:21,  2.17it/s] 28%|██▊       | 18/64 [01:03<00:18,  2.44it/s] 30%|██▉       | 19/64 [01:03<00:16,  2.79it/s] 31%|███▏      | 20/64 [01:03<00:14,  3.11it/s] 33%|███▎      | 21/64 [01:46<09:22, 13.07s/it] 34%|███▍      | 22/64 [01:47<06:27,  9.22s/it] 36%|███▌      | 23/64 [01:47<04:27,  6.52s/it] 38%|███▊      | 24/64 [01:47<03:05,  4.64s/it] 39%|███▉      | 25/64 [01:47<02:09,  3.32s/it] 41%|████      | 26/64 [01:47<01:30,  2.39s/it] 42%|████▏     | 27/64 [01:48<01:09,  1.88s/it] 44%|████▍     | 28/64 [01:48<00:50,  1.39s/it] 45%|████▌     | 29/64 [01:49<00:36,  1.04s/it] 47%|████▋     | 30/64 [01:49<00:27,  1.25it/s] 48%|████▊     | 31/64 [01:49<00:20,  1.59it/s] 50%|█████     | 32/64 [01:49<00:16,  1.97it/s] 52%|█████▏    | 33/64 [01:50<00:13,  2.36it/s] 53%|█████▎    | 34/64 [01:50<00:11,  2.72it/s] 55%|█████▍    | 35/64 [01:50<00:09,  3.05it/s] 56%|█████▋    | 36/64 [01:50<00:08,  3.33it/s] 58%|█████▊    | 37/64 [01:51<00:11,  2.33it/s] 59%|█████▉    | 38/64 [01:51<00:09,  2.64it/s] 61%|██████    | 39/64 [01:51<00:08,  3.00it/s] 62%|██████▎   | 40/64 [01:52<00:07,  3.31it/s] 64%|██████▍   | 41/64 [02:07<01:48,  4.72s/it] 66%|██████▌   | 42/64 [02:07<01:14,  3.38s/it] 67%|██████▋   | 43/64 [02:07<00:51,  2.43s/it] 69%|██████▉   | 44/64 [02:07<00:35,  1.77s/it] 70%|███████   | 45/64 [02:08<00:24,  1.31s/it] 72%|███████▏  | 46/64 [02:08<00:17,  1.02it/s] 73%|███████▎  | 47/64 [02:08<00:14,  1.19it/s] 75%|███████▌  | 48/64 [02:09<00:10,  1.52it/s] 77%|███████▋  | 49/64 [02:09<00:07,  1.90it/s] 78%|███████▊  | 50/64 [02:09<00:06,  2.29it/s] 80%|███████▉  | 51/64 [02:09<00:04,  2.68it/s] 81%|████████▏ | 52/64 [02:09<00:03,  3.05it/s] 83%|████████▎ | 53/64 [02:10<00:03,  3.38it/s] 84%|████████▍ | 54/64 [02:10<00:02,  3.65it/s] 86%|████████▌ | 55/64 [02:10<00:02,  3.86it/s] 88%|████████▊ | 56/64 [02:10<00:01,  4.03it/s] 89%|████████▉ | 57/64 [02:11<00:02,  3.19it/s] 91%|█████████ | 58/64 [02:11<00:01,  3.46it/s] 92%|█████████▏| 59/64 [02:11<00:01,  3.71it/s] 94%|█████████▍| 60/64 [02:12<00:01,  3.90it/s] 95%|█████████▌| 61/64 [02:23<00:10,  3.57s/it] 97%|█████████▋| 62/64 [02:23<00:05,  2.56s/it] 98%|█████████▊| 63/64 [02:23<00:01,  1.86s/it]100%|██████████| 64/64 [02:23<00:00,  1.37s/it]100%|██████████| 64/64 [02:24<00:00,  2.25s/it]
+Epoch time : 144.1s
+Validation . . . 
+  0%|          | 0/64 [00:00<?, ?it/s]  2%|▏         | 1/64 [00:28<30:23, 28.94s/it]  3%|▎         | 2/64 [01:02<32:24, 31.37s/it]  5%|▍         | 3/64 [01:02<17:22, 17.10s/it]  6%|▋         | 4/64 [01:02<10:23, 10.40s/it]  8%|▊         | 5/64 [01:02<06:34,  6.69s/it]  9%|▉         | 6/64 [01:02<04:18,  4.46s/it] 11%|█         | 7/64 [01:02<02:53,  3.04s/it] 12%|█▎        | 8/64 [01:02<01:58,  2.11s/it] 14%|█▍        | 9/64 [01:02<01:22,  1.49s/it] 16%|█▌        | 10/64 [01:02<00:57,  1.07s/it] 17%|█▋        | 11/64 [01:03<00:41,  1.28it/s] 19%|█▉        | 12/64 [01:03<00:30,  1.71it/s] 20%|██        | 13/64 [01:03<00:22,  2.24it/s] 22%|██▏       | 14/64 [01:03<00:17,  2.86it/s] 23%|██▎       | 15/64 [01:03<00:13,  3.50it/s] 25%|██▌       | 16/64 [01:03<00:11,  4.16it/s] 27%|██▋       | 17/64 [01:03<00:09,  4.85it/s] 28%|██▊       | 18/64 [01:04<00:08,  5.30it/s] 30%|██▉       | 19/64 [01:04<00:07,  5.68it/s] 31%|███▏      | 20/64 [01:04<00:07,  5.95it/s] 33%|███▎      | 21/64 [01:04<00:07,  6.13it/s] 34%|███▍      | 22/64 [01:56<10:57, 15.65s/it] 36%|███▌      | 23/64 [01:56<07:30, 10.99s/it] 38%|███▊      | 24/64 [01:56<05:08,  7.72s/it] 39%|███▉      | 25/64 [01:56<03:32,  5.44s/it] 41%|████      | 26/64 [01:56<02:25,  3.84s/it] 42%|████▏     | 27/64 [01:56<01:40,  2.72s/it] 44%|████▍     | 28/64 [01:56<01:09,  1.93s/it] 45%|████▌     | 29/64 [01:57<00:48,  1.39s/it] 47%|████▋     | 30/64 [01:57<00:34,  1.00s/it] 48%|████▊     | 31/64 [01:57<00:24,  1.36it/s] 50%|█████     | 32/64 [01:57<00:17,  1.82it/s] 52%|█████▏    | 33/64 [01:57<00:12,  2.40it/s] 53%|█████▎    | 34/64 [01:57<00:09,  3.08it/s] 55%|█████▍    | 35/64 [01:57<00:07,  3.82it/s] 56%|█████▋    | 36/64 [01:57<00:06,  4.60it/s] 58%|█████▊    | 37/64 [01:57<00:04,  5.41it/s] 59%|█████▉    | 38/64 [01:58<00:04,  6.14it/s] 61%|██████    | 39/64 [01:58<00:03,  6.86it/s] 62%|██████▎   | 40/64 [01:58<00:03,  7.36it/s] 64%|██████▍   | 41/64 [01:58<00:02,  7.77it/s] 66%|██████▌   | 42/64 [02:19<02:22,  6.46s/it] 69%|██████▉   | 44/64 [02:19<01:10,  3.52s/it] 72%|███████▏  | 46/64 [02:19<00:38,  2.16s/it] 75%|███████▌  | 48/64 [02:20<00:22,  1.42s/it] 78%|███████▊  | 50/64 [02:20<00:13,  1.04it/s] 81%|████████▏ | 52/64 [02:20<00:08,  1.47it/s] 84%|████████▍ | 54/64 [02:20<00:04,  2.02it/s] 88%|████████▊ | 56/64 [02:22<00:05,  1.57it/s] 91%|█████████ | 58/64 [02:22<00:02,  2.13it/s] 94%|█████████▍| 60/64 [02:23<00:01,  2.82it/s] 97%|█████████▋| 62/64 [02:36<00:04,  2.24s/it]100%|██████████| 64/64 [02:36<00:00,  1.59s/it]100%|██████████| 64/64 [02:36<00:00,  2.44s/it]
+Epoch time : 156.4s
+Using training loss as validation loss
+Validation Loss 8.12061557546258
+validation image metrics: {'RMSE': 0.04118273753556421, 'MAE': 0.03156769776251166, 'PSNR': 27.853375315666185, 'SAM': 8.112684831023218, 'SSIM': 0.87423506937921, 'error': -0.005130311482389513, 'mean se': 0.0017591701871424446, 'mean ae': 0.03156769691850059, 'mean var': 0.0014924877432349601, 'UCE SE': 0.022392045706510544, 'AUCE SE': 0.02397523820400238}
+
+Logged validation epoch 2 metrics to path ./results/gateC_diag_bn
+Completed current epoch of experiment gateC_diag_bn.
+Testing best epoch . . .
+Loading checkpoint ./results/gateC_diag_bn/model.pth.tar
+  0%|          | 0/64 [00:00<?, ?it/s]  2%|▏         | 1/64 [00:02<02:33,  2.44s/it]  3%|▎         | 2/64 [00:05<02:37,  2.54s/it]  5%|▍         | 3/64 [00:07<02:37,  2.58s/it]  6%|▋         | 4/64 [00:10<02:36,  2.61s/it]  8%|▊         | 5/64 [00:12<02:33,  2.60s/it]  9%|▉         | 6/64 [00:15<02:30,  2.60s/it] 11%|█         | 7/64 [00:18<02:27,  2.58s/it] 12%|█▎        | 8/64 [00:20<02:23,  2.56s/it] 14%|█▍        | 9/64 [00:23<02:20,  2.55s/it] 16%|█▌        | 10/64 [00:25<02:17,  2.55s/it] 17%|█▋        | 11/64 [00:28<02:12,  2.51s/it] 19%|█▉        | 12/64 [00:30<02:08,  2.48s/it] 20%|██        | 13/64 [00:32<02:06,  2.49s/it] 22%|██▏       | 14/64 [00:35<02:04,  2.48s/it] 23%|██▎       | 15/64 [00:37<02:01,  2.49s/it] 25%|██▌       | 16/64 [00:40<02:00,  2.51s/it] 27%|██▋       | 17/64 [00:43<01:59,  2.53s/it] 28%|██▊       | 18/64 [00:45<01:57,  2.55s/it] 30%|██▉       | 19/64 [00:48<01:55,  2.56s/it] 31%|███▏      | 20/64 [00:50<01:54,  2.60s/it] 33%|███▎      | 21/64 [00:53<01:50,  2.57s/it] 34%|███▍      | 22/64 [00:55<01:47,  2.56s/it] 36%|███▌      | 23/64 [00:58<01:44,  2.55s/it] 38%|███▊      | 24/64 [01:00<01:40,  2.52s/it] 39%|███▉      | 25/64 [01:03<01:37,  2.51s/it] 41%|████      | 26/64 [01:05<01:35,  2.51s/it] 42%|████▏     | 27/64 [01:08<01:32,  2.51s/it] 44%|████▍     | 28/64 [01:11<01:31,  2.53s/it] 45%|████▌     | 29/64 [01:13<01:28,  2.53s/it] 47%|████▋     | 30/64 [01:16<01:26,  2.53s/it] 48%|████▊     | 31/64 [01:18<01:23,  2.53s/it] 50%|█████     | 32/64 [01:21<01:20,  2.52s/it] 52%|█████▏    | 33/64 [01:23<01:17,  2.50s/it] 53%|█████▎    | 34/64 [01:26<01:14,  2.48s/it] 55%|█████▍    | 35/64 [01:28<01:12,  2.50s/it] 56%|█████▋    | 36/64 [01:31<01:10,  2.51s/it] 58%|█████▊    | 37/64 [01:33<01:07,  2.52s/it] 59%|█████▉    | 38/64 [01:36<01:08,  2.64s/it] 61%|██████    | 39/64 [01:39<01:07,  2.72s/it] 62%|██████▎   | 40/64 [01:42<01:06,  2.78s/it] 64%|██████▍   | 41/64 [01:44<01:02,  2.71s/it] 66%|██████▌   | 42/64 [01:47<00:59,  2.69s/it] 67%|██████▋   | 43/64 [01:50<00:56,  2.68s/it] 69%|██████▉   | 44/64 [01:52<00:53,  2.69s/it] 70%|███████   | 45/64 [01:55<00:51,  2.71s/it] 72%|███████▏  | 46/64 [01:58<00:48,  2.70s/it] 73%|███████▎  | 47/64 [02:00<00:45,  2.67s/it] 75%|███████▌  | 48/64 [02:03<00:42,  2.67s/it] 77%|███████▋  | 49/64 [02:06<00:39,  2.63s/it] 78%|███████▊  | 50/64 [02:08<00:36,  2.59s/it] 80%|███████▉  | 51/64 [02:11<00:33,  2.56s/it] 81%|████████▏ | 52/64 [02:13<00:30,  2.53s/it] 83%|████████▎ | 53/64 [02:16<00:27,  2.51s/it] 84%|████████▍ | 54/64 [02:18<00:24,  2.50s/it] 86%|████████▌ | 55/64 [02:21<00:22,  2.51s/it] 88%|████████▊ | 56/64 [02:23<00:20,  2.53s/it] 89%|████████▉ | 57/64 [02:26<00:18,  2.59s/it] 91%|█████████ | 58/64 [02:29<00:15,  2.65s/it] 92%|█████████▏| 59/64 [02:32<00:13,  2.70s/it] 94%|█████████▍| 60/64 [02:34<00:11,  2.77s/it] 95%|█████████▌| 61/64 [02:37<00:08,  2.78s/it] 97%|█████████▋| 62/64 [02:40<00:05,  2.82s/it] 98%|█████████▊| 63/64 [02:43<00:02,  2.82s/it]100%|██████████| 64/64 [02:46<00:00,  2.81s/it]100%|██████████| 64/64 [02:46<00:00,  2.60s/it]
+Epoch time : 166.3s
+Logging discard plots to path ./results/gateC_diag_bn
+Test Loss 13.300434002652766
+
+Test image metrics: {'RMSE': 0.056439439154928515, 'MAE': 0.048809649451868595, 'PSNR': 25.022058874368657, 'SAM': 27.025165349245057, 'SSIM': 0.625443361699581, 'error': -0.03918467769108248, 'mean se': 0.003216380512640168, 'mean ae': 0.04880964796757324, 'mean var': 0.0023716669256828014, 'UCE SE': 0.006842436734586954, 'AUCE SE': 0.015790944918990135}
+
+Logged test metrics to path ./results/gateC_diag_bn
+Finished training experiment gateC_diag_bn.

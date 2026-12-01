@@ -129,6 +129,13 @@ def load_model(config, model, train_out_layer=True, load_out_partly=True):
     # load pre-trained checkpoints, but only of matching weigths
     
     pretrained_dict = torch.load(config.trained_checkp, map_location=config.device)["state_dict_G"]
+    import re
+    def _rename(k):
+        m = re.match(r'^(in_block|out_block)(\d+)\.(.*)$', k)
+        return f'{m.group(1)}.{int(m.group(2))-1}.{m.group(3)}' if m else k
+    n_renamed = sum(1 for k in pretrained_dict if _rename(k) != k)
+    pretrained_dict = {_rename(k): v for k, v in pretrained_dict.items()}
+    print(f'Renamed {n_renamed} pretrained keys to the current block naming')
     model_dict      = model.netG.state_dict() 
 
     not_str = "" if pretrained_dict.keys() == model_dict.keys() else "not "
@@ -164,6 +171,7 @@ def load_model(config, model, train_out_layer=True, load_out_partly=True):
 
         # check for size mismatch and exclude layers whose dimensions mismatch (they won't be loaded)
         pretrained_dict = {k:v for k,v in pretrained_dict.items() if k in model_dict and v.size() == model_dict[k].size()}
+        print('Model layers WITHOUT pretrained weights:', [k for k in model_dict if k not in pretrained_dict])
         model_dict.update(pretrained_dict) 
         model.netG.load_state_dict(model_dict, strict=False)
         

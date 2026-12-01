@@ -1,0 +1,7 @@
+
+__pycache__/
+*.pyc
+*.tfevents*
+*.pth.tar
+*.bak
+model/logs/

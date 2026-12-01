@@ -1,0 +1,48 @@
+Traceback (most recent call last):
+  File "/local/s5028140/code/UnCRtainTS/model/train_reconstruct.py", line 18, in <module>
+    from matplotlib import pyplot as plt
+  File "/local/s5028140/venv/lib/python3.12/site-packages/matplotlib/pyplot.py", line 66, in <module>
+    from matplotlib import style as style  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/local/s5028140/venv/lib/python3.12/site-packages/matplotlib/style/__init__.py", line 241, in <module>
+    _base_library = _read_style_directory(_BASE_LIBRARY_PATH)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/local/s5028140/venv/lib/python3.12/site-packages/matplotlib/style/__init__.py", line 209, in _read_style_directory
+    styles[path.stem] = rc_params_from_file(path, use_default_template=False)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/local/s5028140/venv/lib/python3.12/site-packages/matplotlib/__init__.py", line 971, in rc_params_from_file
+    config_from_file = _rc_params_in_file(fname, fail_on_error=fail_on_error)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/local/s5028140/venv/lib/python3.12/site-packages/matplotlib/__init__.py", line 937, in _rc_params_in_file
+    config[key] = val  # try to convert to proper type or skip
+    ~~~~~~^^^^^
+  File "/local/s5028140/venv/lib/python3.12/site-packages/matplotlib/__init__.py", line 782, in __setitem__
+    cval = valid_key(val)
+           ^^^^^^^^^^^^^^
+  File "/local/s5028140/venv/lib/python3.12/site-packages/matplotlib/rcsetup.py", line 925, in validate_cycler
+    s = _parse_cycler_string(s)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/local/s5028140/venv/lib/python3.12/site-packages/matplotlib/rcsetup.py", line 834, in _parse_cycler_string
+    return _eval_cycler_expr(tree.body)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/local/s5028140/venv/lib/python3.12/site-packages/matplotlib/rcsetup.py", line 855, in _eval_cycler_expr
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/local/s5028140/venv/lib/python3.12/site-packages/matplotlib/rcsetup.py", line 810, in cycler
+    vals = validator(vals)
+           ^^^^^^^^^^^^^^^
+  File "/local/s5028140/venv/lib/python3.12/site-packages/matplotlib/rcsetup.py", line 146, in f
+    val = [scalar_validator(v) for v in s
+           ^^^^^^^^^^^^^^^^^^^
+  File "/local/s5028140/venv/lib/python3.12/site-packages/matplotlib/rcsetup.py", line 351, in validate_color_for_prop_cycle
+    return validate_color(s)
+           ^^^^^^^^^^^^^^^^^
+  File "/local/s5028140/venv/lib/python3.12/site-packages/matplotlib/rcsetup.py", line 382, in validate_color
+    if is_color_like(stmp):
+       ^^^^^^^^^^^^^^^^^^^
+  File "/local/s5028140/venv/lib/python3.12/site-packages/matplotlib/colors.py", line 232, in is_color_like
+    to_rgba(c)
+  File "/local/s5028140/venv/lib/python3.12/site-packages/matplotlib/colors.py", line 351, in to_rgba
+    rgba = None
+    ^^^^
+KeyboardInterrupt

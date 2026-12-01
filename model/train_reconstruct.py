@@ -208,6 +208,7 @@ def log_aleatoric(writer, config, mode, step, var, name, img_meter=None):
     # aleatoric uncertainty: comput during train, val and test
     # note: the quantile statistics are computed solely over the variances (and would be much different if involving covariances, e.g. in the isotopic case)
     avg_var     = torch.mean(var, dim=2, keepdim=True) # avg over bands, note: this only considers variances (else diag COV's avg would be tiny)
+    avg_var     = torch.nan_to_num(avg_var, nan=0.0, posinf=1e6, neginf=0.0)  # logging only: NaN must not crash TensorBoard
     q50         = avg_var[:,0,...].view(avg_var.shape[0],-1).median(dim=-1)[0].detach().clone()
     q75         = avg_var[:,0,...].view(avg_var.shape[0],-1).quantile(0.75,dim=-1).detach().clone()
     q50, q75    = q50[0], q75[0] # take batch's first item as a summary
@@ -663,6 +664,9 @@ def main(config):
         # put all networks in training mode again
         model.train()
         model.netG.train()
+        if getattr(config, 'bn_eval', False):
+            for m in model.netG.modules():
+                if isinstance(m, torch.nn.modules.batchnorm._BatchNorm): m.eval()
 
         # mean-only (MSE) warm-up phase before switching to the full-covariance NLL
         model.mean_only = (config.covmode == 'full' and epoch <= config.mean_only_epochs)

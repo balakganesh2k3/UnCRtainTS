@@ -138,7 +138,18 @@ class BaseModel(nn.Module):
         # gradient norm (always recorded, to spot blow-ups); clip only if --grad_clip > 0
         clip = getattr(self.config, 'grad_clip', 0.0)
         self.grad_norm = torch.nn.utils.clip_grad_norm_(self.netG.parameters(), clip if clip > 0 else float('inf'))
-        self.optimizer_G.step()
+        finite = bool(torch.isfinite(self.loss_G.detach())) and bool(torch.isfinite(self.grad_norm))
+        self.n_steps = getattr(self, 'n_steps', 0) + 1
+        self.n_nonfinite = getattr(self, 'n_nonfinite', 0) + (0 if finite else 1)
+        if self.n_steps % 25 == 0:
+            print(f'[step {self.n_steps}] loss {self.loss_G.item():.4g} grad_norm {float(self.grad_norm):.4g} non-finite so far {self.n_nonfinite}', flush=True)
+        if finite or not getattr(self.config, 'skip_nonfinite', False):
+            self.optimizer_G.step()
+        else:
+            self.optimizer_G.zero_grad(set_to_none=True)
+            print(f'WARNING: non-finite loss/gradient at step {self.n_steps}, optimiser step skipped ({self.n_nonfinite} so far)', flush=True)
+        if self.n_nonfinite > getattr(self.config, 'max_nonfinite', 50):
+            raise RuntimeError(f'DIVERGED: {self.n_nonfinite} non-finite steps')
 
         # re-scale inputs, predicted means, predicted variances, etc
         self.rescale()

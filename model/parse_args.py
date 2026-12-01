@@ -93,6 +93,9 @@ def create_parser(mode='train'):
     parser.add_argument("--grad_clip", default=0.0, type=float, help="max gradient norm; 0 disables clipping")
     parser.add_argument("--beta_nll", default=0.0, type=float, help="beta-NLL exponent (0 = plain NLL)")
     parser.add_argument("--mean_only_epochs", default=0, type=int, help="train the mean with MSE only for this many epochs before switching to NLL")
+    parser.add_argument("--bn_eval", dest="bn_eval", action="store_true", help="keep BatchNorm layers in eval mode during training (keeps pretrained statistics)")
+    parser.add_argument("--skip_nonfinite", dest="skip_nonfinite", action="store_true", help="skip optimiser steps with non-finite loss or gradient (counted)")
+    parser.add_argument("--max_nonfinite", default=50, type=int, help="stop with DIVERGED after this many non-finite steps")
     parser.add_argument("--separate_out", dest="separate_out", action="store_true", help="whether to separately process mean and variance predictions or in a shared layer")
 
     # flags specific for testing

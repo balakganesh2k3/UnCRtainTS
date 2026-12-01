@@ -1,0 +1,110 @@
+/local/s5028140/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Namespace(model='uncrtaints', encoder_widths=[128], decoder_widths=[128, 128, 128, 128, 128], out_conv=[26], mean_nonLinearity=True, var_nonLinearity='softplus', use_sar=True, agg_mode='att_group', encoder_norm='group', decoder_norm='batch', n_head=16, d_model=256, use_v=False, positional_encoding=True, d_k=4, experiment_name='diagonal_1', gpu_ids=0, lr=0.001, gamma=0.8, ref_date='2014-04-03', pad_value=0, padding_mode='reflect', val_every=1, val_after=0, pretrain=False, sample_type='cloudy_cloudfree', vary_samples=True, max_samples=1000000000, input_size=256, loss='MGNLL', profile=False, covmode='diag', scale_by=10.0, separate_out=False, num_workers=0, resume_from=False, epochs=20, res_dir='/local/s5028140/code/UnCRtainTS/model/inference_pre', plot_every=-1, export_every=-1, resume_at=-1, device='cuda', display_step=10, batch_size=1, input_t=3, min_cov=0.0, max_cov=1.0, root1='/home/data/SEN12MSCRTS', root2='/local/s5028140/data/SEN12MSCRTS', root3='/home/data/SEN12MSCR', region='asiaWest', max_samples_count=64, trained_checkp='', weight_folder='/local/s5028140/code/UnCRtainTS/results', pid=2056060, block_type='mbconv', low_res_size=32, rdm_seed=1, unfreeze_after=0, chunk_size=None, precomputed='/home/code/UnCRtainTS/util/precomputed', eval_region='all', max_samples_frac=1.0, cov_init_sigma=0.05, cov_init_scale=0.01, cov_lr_mult=1.0, grad_clip=0.0, beta_nll=0.0, mean_only_epochs=0, bn_eval=False, use_custom=False, load_config='')
+TOTAL TRAINABLE PARAMETERS: 570010
+
+BaseModel(
+  (netG): UNCRTAINTS(
+    (in_conv): ConvBlock(
+      (conv): ConvLayer(
+        (conv): Sequential(
+          (0): Conv2d(15, 128, kernel_size=(1, 1), stride=(1, 1), padding_mode=reflect)
+          (1): GroupNorm(4, 128, eps=1e-05, affine=True, bias=True)
+          (2): ReLU()
+        )
+      )
+    )
+    (in_block): ModuleList(
+      (0): MBConv(
+        (conv): PreNorm(
+          (norm): GroupNorm(4, 128, eps=1e-05, affine=True, bias=True)
+          (fn): Sequential(
+            (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (1): GroupNorm(4, 256, eps=1e-05, affine=True, bias=True)
+            (2): GELU(approximate='none')
+            (3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=256, bias=False, padding_mode=reflect)
+            (4): GroupNorm(4, 256, eps=1e-05, affine=True, bias=True)
+            (5): GELU(approximate='none')
+            (6): SE(
+              (avg_pool): AdaptiveAvgPool2d(output_size=1)
+              (fc): Sequential(
+                (0): Linear(in_features=256, out_features=32, bias=False)
+                (1): GELU(approximate='none')
+                (2): Linear(in_features=32, out_features=256, bias=False)
+                (3): Sigmoid()
+              )
+            )
+            (7): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (8): GroupNorm(4, 128, eps=1e-05, affine=True, bias=True)
+          )
+        )
+      )
+    )
+    (temporal_encoder): LTAE2dtiny(
+      (inconv): Conv1d(128, 256, kernel_size=(1,), stride=(1,))
+      (positional_encoder): PositionalEncoder()
+      (attention_heads): MultiHeadAttentionSmall(
+        (fc1_k): Linear(in_features=256, out_features=64, bias=True)
+        (attention): ScaledDotProductAttentionSmall(
+          (softmax): Softmax(dim=2)
+        )
+      )
+      (in_norm): GroupNorm(16, 128, eps=1e-05, affine=True, bias=True)
+    )
+    (temporal_aggregator): Compact_Temporal_Aggregator(
+      (attn_dropout): Dropout(p=0.1, inplace=False)
+    )
+    (out_block): ModuleList(
+      (0-4): 5 x MBConv(
+        (conv): PreNorm(
+          (norm): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (fn): Sequential(
+            (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+            (2): GELU(approximate='none')
+            (3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=256, bias=False, padding_mode=reflect)
+            (4): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+            (5): GELU(approximate='none')
+            (6): SE(
+              (avg_pool): AdaptiveAvgPool2d(output_size=1)
+              (fc): Sequential(
+                (0): Linear(in_features=256, out_features=32, bias=False)
+                (1): GELU(approximate='none')
+                (2): Linear(in_features=32, out_features=256, bias=False)
+                (3): Sigmoid()
+              )
+            )
+            (7): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (8): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+      )
+    )
+    (out_conv): ConvBlock(
+      (conv): ConvLayer(
+        (conv): Sequential(
+          (0): Conv2d(128, 26, kernel_size=(1, 1), stride=(1, 1), padding_mode=reflect)
+        )
+      )
+    )
+  )
+)
+
+Data pairings are computed on the fly. Note. Pre-computing may speed up data loading
+
+Processing paths for test split of region asiaWest
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 41120.63it/s]
+  0%|          | 0/14 [00:00<?, ?it/s] 43%|████▎     | 6/14 [00:00<00:00, 29.18it/s]100%|██████████| 14/14 [00:00<00:00, 68.04it/s]
+  0%|          | 0/21 [00:00<?, ?it/s]100%|██████████| 21/21 [00:00<00:00, 384630.50it/s]
+  0%|          | 0/17 [00:00<?, ?it/s]100%|██████████| 17/17 [00:00<00:00, 414553.30it/s]
+Loading checkpoint /local/s5028140/code/UnCRtainTS/results/diagonal_1/model.pth.tar
+Testing . . .
+  0%|          | 0/64 [00:00<?, ?it/s]  2%|▏         | 1/64 [00:02<02:35,  2.46s/it]  3%|▎         | 2/64 [00:04<02:25,  2.35s/it]  5%|▍         | 3/64 [00:06<02:19,  2.29s/it]  6%|▋         | 4/64 [00:09<02:14,  2.24s/it]  8%|▊         | 5/64 [00:11<02:09,  2.19s/it]  9%|▉         | 6/64 [00:13<02:06,  2.18s/it] 11%|█         | 7/64 [00:15<02:03,  2.16s/it] 12%|█▎        | 8/64 [00:17<02:00,  2.15s/it] 14%|█▍        | 9/64 [00:19<01:57,  2.13s/it] 16%|█▌        | 10/64 [00:21<01:54,  2.12s/it] 17%|█▋        | 11/64 [00:23<01:51,  2.11s/it] 19%|█▉        | 12/64 [00:25<01:48,  2.09s/it] 20%|██        | 13/64 [00:28<01:49,  2.15s/it] 22%|██▏       | 14/64 [00:30<01:49,  2.18s/it] 23%|██▎       | 15/64 [00:32<01:48,  2.22s/it] 25%|██▌       | 16/64 [00:35<01:48,  2.26s/it] 27%|██▋       | 17/64 [00:37<01:47,  2.28s/it] 28%|██▊       | 18/64 [00:39<01:45,  2.30s/it] 30%|██▉       | 19/64 [00:42<01:44,  2.33s/it] 31%|███▏      | 20/64 [00:44<01:44,  2.38s/it] 33%|███▎      | 21/64 [00:47<01:42,  2.38s/it] 34%|███▍      | 22/64 [00:49<01:39,  2.37s/it] 36%|███▌      | 23/64 [00:51<01:36,  2.35s/it] 38%|███▊      | 24/64 [00:54<01:33,  2.33s/it] 39%|███▉      | 25/64 [00:56<01:30,  2.32s/it] 41%|████      | 26/64 [00:58<01:27,  2.31s/it] 42%|████▏     | 27/64 [01:00<01:25,  2.32s/it] 44%|████▍     | 28/64 [01:03<01:24,  2.33s/it] 45%|████▌     | 29/64 [01:05<01:21,  2.33s/it] 47%|████▋     | 30/64 [01:07<01:19,  2.33s/it] 48%|████▊     | 31/64 [01:10<01:16,  2.33s/it] 50%|█████     | 32/64 [01:12<01:14,  2.33s/it] 52%|█████▏    | 33/64 [01:14<01:12,  2.33s/it] 53%|█████▎    | 34/64 [01:17<01:09,  2.31s/it] 55%|█████▍    | 35/64 [01:19<01:07,  2.32s/it] 56%|█████▋    | 36/64 [01:21<01:05,  2.34s/it] 58%|█████▊    | 37/64 [01:24<01:03,  2.35s/it] 59%|█████▉    | 38/64 [01:26<01:03,  2.45s/it] 61%|██████    | 39/64 [01:29<01:02,  2.51s/it] 62%|██████▎   | 40/64 [01:32<01:03,  2.63s/it] 64%|██████▍   | 41/64 [01:35<01:00,  2.64s/it] 66%|██████▌   | 42/64 [01:37<00:58,  2.67s/it] 67%|██████▋   | 43/64 [01:40<00:56,  2.71s/it] 69%|██████▉   | 44/64 [01:43<00:54,  2.74s/it] 70%|███████   | 45/64 [01:46<00:52,  2.78s/it] 72%|███████▏  | 46/64 [01:49<00:50,  2.81s/it] 73%|███████▎  | 47/64 [01:52<00:47,  2.79s/it] 75%|███████▌  | 48/64 [01:54<00:44,  2.80s/it] 77%|███████▋  | 49/64 [01:57<00:41,  2.76s/it] 78%|███████▊  | 50/64 [02:00<00:37,  2.71s/it] 80%|███████▉  | 51/64 [02:02<00:34,  2.68s/it] 81%|████████▏ | 52/64 [02:05<00:31,  2.65s/it] 83%|████████▎ | 53/64 [02:07<00:28,  2.63s/it] 84%|████████▍ | 54/64 [02:10<00:26,  2.62s/it] 86%|████████▌ | 55/64 [02:13<00:23,  2.63s/it] 88%|████████▊ | 56/64 [02:15<00:21,  2.65s/it] 89%|████████▉ | 57/64 [02:18<00:18,  2.71s/it] 91%|█████████ | 58/64 [02:21<00:16,  2.79s/it] 92%|█████████▏| 59/64 [02:24<00:14,  2.84s/it] 94%|█████████▍| 60/64 [02:27<00:11,  2.89s/it] 95%|█████████▌| 61/64 [02:30<00:08,  2.90s/it] 97%|█████████▋| 62/64 [02:33<00:05,  2.92s/it] 98%|█████████▊| 63/64 [02:36<00:02,  2.92s/it]100%|██████████| 64/64 [02:39<00:00,  2.93s/it]100%|██████████| 64/64 [02:39<00:00,  2.49s/it]
+/local/s5028140/code/UnCRtainTS/model/train_reconstruct.py:530: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  plt.legend(loc='upper left')
+Epoch time : 159.4s
+Logging discard plots to path /local/s5028140/code/UnCRtainTS/model/inference_pre/diagonal_1
+
+Test image metrics: {'RMSE': 0.01753114010352874, 'MAE': 0.01313354233570862, 'PSNR': 37.39411729574202, 'SAM': 9.897450074553483, 'SSIM': 0.8997061653062697, 'error': 0.0008545914411115533, 'mean se': 0.0005570162744561457, 'mean ae': 0.013133541833667543, 'mean var': 0.0004025992498100094, 'UCE SE': 0.010193709284067154, 'AUCE SE': 0.01736576482653618}
+
+Logged test metrics to path /local/s5028140/code/UnCRtainTS/model/inference_pre/diagonal_1

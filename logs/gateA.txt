@@ -1,0 +1,250 @@
+/local/s5028140/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/local/s5028140/code/UnCRtainTS/data/dataLoader.py:211: UserWarning: Randomly sampling targets, but remember to change seed if desiring different samples across models!
+  warnings.warn(f'Randomly sampling targets, but remember to change seed if desiring different samples across models!')
+Namespace(model='uncrtaints', experiment_name='gateA_diag', res_dir='./results', plot_every=-1, export_every=-1, resume_at=0, encoder_widths=[128], decoder_widths=[128, 128, 128, 128, 128], out_conv=[26], mean_nonLinearity=True, var_nonLinearity='softplus', agg_mode='att_group', encoder_norm='group', decoder_norm='batch', block_type='mbconv', padding_mode='reflect', pad_value=0, n_head=16, d_model=256, positional_encoding=True, d_k=4, low_res_size=32, use_v=False, num_workers=20, rdm_seed=1, device='cuda', display_step=10, loss='MGNLL', resume_from=False, unfreeze_after=1, epochs=2, batch_size=1, chunk_size=None, lr=0.0001, gamma=1.0, val_every=1, val_after=0, use_sar=True, pretrain=False, input_t=3, ref_date='2014-04-03', sample_type='cloudy_cloudfree', vary_samples=True, min_cov=0.0, max_cov=1.0, root1='/local/s5028140/data/SEN12MSCRTS', root2='/local/s5028140/data/SEN12MSCRTS', root3='/home/data/SEN12MSCR', precomputed='/home/code/UnCRtainTS/util/precomputed', region='asiaWest', eval_region='asiaWest', max_samples_count=64, max_samples_frac=1.0, profile=False, trained_checkp='/local/s5028140/ckpt/model.pth.tar', covmode='diag', scale_by=10.0, cov_init_sigma=0.05, cov_init_scale=0.01, cov_lr_mult=1.0, grad_clip=1.0, beta_nll=0.0, mean_only_epochs=0, bn_eval=False, separate_out=False, weight_folder='./results', use_custom=False, load_config='', pid=2073255)
+
+Data pairings are computed on the fly. Note. Pre-computing may speed up data loading
+
+Processing paths for train split of region asiaWest
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 45590.26it/s]
+  0%|          | 0/14 [00:00<?, ?it/s]100%|██████████| 14/14 [00:00<00:00, 324421.30it/s]
+  0%|          | 0/21 [00:00<?, ?it/s] 24%|██▍       | 5/21 [00:00<00:00, 28.57it/s] 43%|████▎     | 9/21 [00:00<00:00, 23.74it/s] 57%|█████▋    | 12/21 [00:00<00:00, 20.37it/s]100%|██████████| 21/21 [00:00<00:00, 38.02it/s]
+  0%|          | 0/17 [00:00<?, ?it/s] 47%|████▋     | 8/17 [00:00<00:00, 41.49it/s] 76%|███████▋  | 13/17 [00:00<00:00, 32.26it/s]100%|██████████| 17/17 [00:00<00:00, 27.58it/s]100%|██████████| 17/17 [00:00<00:00, 29.79it/s]
+
+Data pairings are computed on the fly. Note. Pre-computing may speed up data loading
+
+Processing paths for val split of region asiaWest
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 39568.91it/s]
+  0%|          | 0/14 [00:00<?, ?it/s] 79%|███████▊  | 11/14 [00:00<00:00, 59.95it/s]100%|██████████| 14/14 [00:00<00:00, 76.23it/s]
+  0%|          | 0/21 [00:00<?, ?it/s]100%|██████████| 21/21 [00:00<00:00, 371647.19it/s]
+  0%|          | 0/17 [00:00<?, ?it/s]100%|██████████| 17/17 [00:00<00:00, 407446.67it/s]
+
+Data pairings are computed on the fly. Note. Pre-computing may speed up data loading
+
+Processing paths for test split of region asiaWest
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 69905.07it/s]
+  0%|          | 0/14 [00:00<?, ?it/s] 43%|████▎     | 6/14 [00:00<00:00, 29.39it/s]100%|██████████| 14/14 [00:00<00:00, 68.52it/s]
+  0%|          | 0/21 [00:00<?, ?it/s]100%|██████████| 21/21 [00:00<00:00, 407779.56it/s]
+  0%|          | 0/17 [00:00<?, ?it/s]100%|██████████| 17/17 [00:00<00:00, 398341.72it/s]
+Train 64, Val 64, Test 64
+
+
+Trainable layers:
+	netG.in_conv.conv.conv.0.weight
+	netG.in_conv.conv.conv.0.bias
+	netG.in_conv.conv.conv.1.weight
+	netG.in_conv.conv.conv.1.bias
+	netG.in_block.0.conv.norm.weight
+	netG.in_block.0.conv.norm.bias
+	netG.in_block.0.conv.fn.0.weight
+	netG.in_block.0.conv.fn.1.weight
+	netG.in_block.0.conv.fn.1.bias
+	netG.in_block.0.conv.fn.3.weight
+	netG.in_block.0.conv.fn.4.weight
+	netG.in_block.0.conv.fn.4.bias
+	netG.in_block.0.conv.fn.6.fc.0.weight
+	netG.in_block.0.conv.fn.6.fc.2.weight
+	netG.in_block.0.conv.fn.7.weight
+	netG.in_block.0.conv.fn.8.weight
+	netG.in_block.0.conv.fn.8.bias
+	netG.temporal_encoder.inconv.weight
+	netG.temporal_encoder.inconv.bias
+	netG.temporal_encoder.attention_heads.Q
+	netG.temporal_encoder.attention_heads.fc1_k.weight
+	netG.temporal_encoder.attention_heads.fc1_k.bias
+	netG.temporal_encoder.in_norm.weight
+	netG.temporal_encoder.in_norm.bias
+	netG.out_block.0.conv.norm.weight
+	netG.out_block.0.conv.norm.bias
+	netG.out_block.0.conv.fn.0.weight
+	netG.out_block.0.conv.fn.1.weight
+	netG.out_block.0.conv.fn.1.bias
+	netG.out_block.0.conv.fn.3.weight
+	netG.out_block.0.conv.fn.4.weight
+	netG.out_block.0.conv.fn.4.bias
+	netG.out_block.0.conv.fn.6.fc.0.weight
+	netG.out_block.0.conv.fn.6.fc.2.weight
+	netG.out_block.0.conv.fn.7.weight
+	netG.out_block.0.conv.fn.8.weight
+	netG.out_block.0.conv.fn.8.bias
+	netG.out_block.1.conv.norm.weight
+	netG.out_block.1.conv.norm.bias
+	netG.out_block.1.conv.fn.0.weight
+	netG.out_block.1.conv.fn.1.weight
+	netG.out_block.1.conv.fn.1.bias
+	netG.out_block.1.conv.fn.3.weight
+	netG.out_block.1.conv.fn.4.weight
+	netG.out_block.1.conv.fn.4.bias
+	netG.out_block.1.conv.fn.6.fc.0.weight
+	netG.out_block.1.conv.fn.6.fc.2.weight
+	netG.out_block.1.conv.fn.7.weight
+	netG.out_block.1.conv.fn.8.weight
+	netG.out_block.1.conv.fn.8.bias
+	netG.out_block.2.conv.norm.weight
+	netG.out_block.2.conv.norm.bias
+	netG.out_block.2.conv.fn.0.weight
+	netG.out_block.2.conv.fn.1.weight
+	netG.out_block.2.conv.fn.1.bias
+	netG.out_block.2.conv.fn.3.weight
+	netG.out_block.2.conv.fn.4.weight
+	netG.out_block.2.conv.fn.4.bias
+	netG.out_block.2.conv.fn.6.fc.0.weight
+	netG.out_block.2.conv.fn.6.fc.2.weight
+	netG.out_block.2.conv.fn.7.weight
+	netG.out_block.2.conv.fn.8.weight
+	netG.out_block.2.conv.fn.8.bias
+	netG.out_block.3.conv.norm.weight
+	netG.out_block.3.conv.norm.bias
+	netG.out_block.3.conv.fn.0.weight
+	netG.out_block.3.conv.fn.1.weight
+	netG.out_block.3.conv.fn.1.bias
+	netG.out_block.3.conv.fn.3.weight
+	netG.out_block.3.conv.fn.4.weight
+	netG.out_block.3.conv.fn.4.bias
+	netG.out_block.3.conv.fn.6.fc.0.weight
+	netG.out_block.3.conv.fn.6.fc.2.weight
+	netG.out_block.3.conv.fn.7.weight
+	netG.out_block.3.conv.fn.8.weight
+	netG.out_block.3.conv.fn.8.bias
+	netG.out_block.4.conv.norm.weight
+	netG.out_block.4.conv.norm.bias
+	netG.out_block.4.conv.fn.0.weight
+	netG.out_block.4.conv.fn.1.weight
+	netG.out_block.4.conv.fn.1.bias
+	netG.out_block.4.conv.fn.3.weight
+	netG.out_block.4.conv.fn.4.weight
+	netG.out_block.4.conv.fn.4.bias
+	netG.out_block.4.conv.fn.6.fc.0.weight
+	netG.out_block.4.conv.fn.6.fc.2.weight
+	netG.out_block.4.conv.fn.7.weight
+	netG.out_block.4.conv.fn.8.weight
+	netG.out_block.4.conv.fn.8.bias
+	netG.out_conv.conv.conv.0.weight
+	netG.out_conv.conv.conv.0.bias
+
+Initializing weights randomly.
+Loading weights from (pre-)trained checkpoint /local/s5028140/ckpt/model.pth.tar
+The new and the (pre-)trained model architectures are not identical.
+
+
+Froze these layers: ['in_conv.conv.conv.0.weight', 'in_conv.conv.conv.0.bias', 'in_conv.conv.conv.1.weight', 'in_conv.conv.conv.1.bias', 'temporal_encoder.inconv.weight', 'temporal_encoder.inconv.bias', 'temporal_encoder.attention_heads.Q', 'temporal_encoder.attention_heads.fc1_k.weight', 'temporal_encoder.attention_heads.fc1_k.bias', 'temporal_encoder.in_norm.weight', 'temporal_encoder.in_norm.bias']
+
+Train these layers: ['in_block.0.conv.norm.weight', 'in_block.0.conv.norm.bias', 'in_block.0.conv.fn.0.weight', 'in_block.0.conv.fn.1.weight', 'in_block.0.conv.fn.1.bias', 'in_block.0.conv.fn.3.weight', 'in_block.0.conv.fn.4.weight', 'in_block.0.conv.fn.4.bias', 'in_block.0.conv.fn.6.fc.0.weight', 'in_block.0.conv.fn.6.fc.2.weight', 'in_block.0.conv.fn.7.weight', 'in_block.0.conv.fn.8.weight', 'in_block.0.conv.fn.8.bias', 'out_block.0.conv.norm.weight', 'out_block.0.conv.norm.bias', 'out_block.0.conv.norm.running_mean', 'out_block.0.conv.norm.running_var', 'out_block.0.conv.norm.num_batches_tracked', 'out_block.0.conv.fn.0.weight', 'out_block.0.conv.fn.1.weight', 'out_block.0.conv.fn.1.bias', 'out_block.0.conv.fn.1.running_mean', 'out_block.0.conv.fn.1.running_var', 'out_block.0.conv.fn.1.num_batches_tracked', 'out_block.0.conv.fn.3.weight', 'out_block.0.conv.fn.4.weight', 'out_block.0.conv.fn.4.bias', 'out_block.0.conv.fn.4.running_mean', 'out_block.0.conv.fn.4.running_var', 'out_block.0.conv.fn.4.num_batches_tracked', 'out_block.0.conv.fn.6.fc.0.weight', 'out_block.0.conv.fn.6.fc.2.weight', 'out_block.0.conv.fn.7.weight', 'out_block.0.conv.fn.8.weight', 'out_block.0.conv.fn.8.bias', 'out_block.0.conv.fn.8.running_mean', 'out_block.0.conv.fn.8.running_var', 'out_block.0.conv.fn.8.num_batches_tracked', 'out_block.1.conv.norm.weight', 'out_block.1.conv.norm.bias', 'out_block.1.conv.norm.running_mean', 'out_block.1.conv.norm.running_var', 'out_block.1.conv.norm.num_batches_tracked', 'out_block.1.conv.fn.0.weight', 'out_block.1.conv.fn.1.weight', 'out_block.1.conv.fn.1.bias', 'out_block.1.conv.fn.1.running_mean', 'out_block.1.conv.fn.1.running_var', 'out_block.1.conv.fn.1.num_batches_tracked', 'out_block.1.conv.fn.3.weight', 'out_block.1.conv.fn.4.weight', 'out_block.1.conv.fn.4.bias', 'out_block.1.conv.fn.4.running_mean', 'out_block.1.conv.fn.4.running_var', 'out_block.1.conv.fn.4.num_batches_tracked', 'out_block.1.conv.fn.6.fc.0.weight', 'out_block.1.conv.fn.6.fc.2.weight', 'out_block.1.conv.fn.7.weight', 'out_block.1.conv.fn.8.weight', 'out_block.1.conv.fn.8.bias', 'out_block.1.conv.fn.8.running_mean', 'out_block.1.conv.fn.8.running_var', 'out_block.1.conv.fn.8.num_batches_tracked', 'out_block.2.conv.norm.weight', 'out_block.2.conv.norm.bias', 'out_block.2.conv.norm.running_mean', 'out_block.2.conv.norm.running_var', 'out_block.2.conv.norm.num_batches_tracked', 'out_block.2.conv.fn.0.weight', 'out_block.2.conv.fn.1.weight', 'out_block.2.conv.fn.1.bias', 'out_block.2.conv.fn.1.running_mean', 'out_block.2.conv.fn.1.running_var', 'out_block.2.conv.fn.1.num_batches_tracked', 'out_block.2.conv.fn.3.weight', 'out_block.2.conv.fn.4.weight', 'out_block.2.conv.fn.4.bias', 'out_block.2.conv.fn.4.running_mean', 'out_block.2.conv.fn.4.running_var', 'out_block.2.conv.fn.4.num_batches_tracked', 'out_block.2.conv.fn.6.fc.0.weight', 'out_block.2.conv.fn.6.fc.2.weight', 'out_block.2.conv.fn.7.weight', 'out_block.2.conv.fn.8.weight', 'out_block.2.conv.fn.8.bias', 'out_block.2.conv.fn.8.running_mean', 'out_block.2.conv.fn.8.running_var', 'out_block.2.conv.fn.8.num_batches_tracked', 'out_block.3.conv.norm.weight', 'out_block.3.conv.norm.bias', 'out_block.3.conv.norm.running_mean', 'out_block.3.conv.norm.running_var', 'out_block.3.conv.norm.num_batches_tracked', 'out_block.3.conv.fn.0.weight', 'out_block.3.conv.fn.1.weight', 'out_block.3.conv.fn.1.bias', 'out_block.3.conv.fn.1.running_mean', 'out_block.3.conv.fn.1.running_var', 'out_block.3.conv.fn.1.num_batches_tracked', 'out_block.3.conv.fn.3.weight', 'out_block.3.conv.fn.4.weight', 'out_block.3.conv.fn.4.bias', 'out_block.3.conv.fn.4.running_mean', 'out_block.3.conv.fn.4.running_var', 'out_block.3.conv.fn.4.num_batches_tracked', 'out_block.3.conv.fn.6.fc.0.weight', 'out_block.3.conv.fn.6.fc.2.weight', 'out_block.3.conv.fn.7.weight', 'out_block.3.conv.fn.8.weight', 'out_block.3.conv.fn.8.bias', 'out_block.3.conv.fn.8.running_mean', 'out_block.3.conv.fn.8.running_var', 'out_block.3.conv.fn.8.num_batches_tracked', 'out_block.4.conv.norm.weight', 'out_block.4.conv.norm.bias', 'out_block.4.conv.norm.running_mean', 'out_block.4.conv.norm.running_var', 'out_block.4.conv.norm.num_batches_tracked', 'out_block.4.conv.fn.0.weight', 'out_block.4.conv.fn.1.weight', 'out_block.4.conv.fn.1.bias', 'out_block.4.conv.fn.1.running_mean', 'out_block.4.conv.fn.1.running_var', 'out_block.4.conv.fn.1.num_batches_tracked', 'out_block.4.conv.fn.3.weight', 'out_block.4.conv.fn.4.weight', 'out_block.4.conv.fn.4.bias', 'out_block.4.conv.fn.4.running_mean', 'out_block.4.conv.fn.4.running_var', 'out_block.4.conv.fn.4.num_batches_tracked', 'out_block.4.conv.fn.6.fc.0.weight', 'out_block.4.conv.fn.6.fc.2.weight', 'out_block.4.conv.fn.7.weight', 'out_block.4.conv.fn.8.weight', 'out_block.4.conv.fn.8.bias', 'out_block.4.conv.fn.8.running_mean', 'out_block.4.conv.fn.8.running_var', 'out_block.4.conv.fn.8.num_batches_tracked', 'out_conv.conv.conv.0.weight', 'out_conv.conv.conv.0.bias']
+TOTAL TRAINABLE PARAMETERS: 570010
+
+BaseModel(
+  (netG): UNCRTAINTS(
+    (in_conv): ConvBlock(
+      (conv): ConvLayer(
+        (conv): Sequential(
+          (0): Conv2d(15, 128, kernel_size=(1, 1), stride=(1, 1), padding_mode=reflect)
+          (1): GroupNorm(4, 128, eps=1e-05, affine=True, bias=True)
+          (2): ReLU()
+        )
+      )
+    )
+    (in_block): ModuleList(
+      (0): MBConv(
+        (conv): PreNorm(
+          (norm): GroupNorm(4, 128, eps=1e-05, affine=True, bias=True)
+          (fn): Sequential(
+            (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (1): GroupNorm(4, 256, eps=1e-05, affine=True, bias=True)
+            (2): GELU(approximate='none')
+            (3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=256, bias=False, padding_mode=reflect)
+            (4): GroupNorm(4, 256, eps=1e-05, affine=True, bias=True)
+            (5): GELU(approximate='none')
+            (6): SE(
+              (avg_pool): AdaptiveAvgPool2d(output_size=1)
+              (fc): Sequential(
+                (0): Linear(in_features=256, out_features=32, bias=False)
+                (1): GELU(approximate='none')
+                (2): Linear(in_features=32, out_features=256, bias=False)
+                (3): Sigmoid()
+              )
+            )
+            (7): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (8): GroupNorm(4, 128, eps=1e-05, affine=True, bias=True)
+          )
+        )
+      )
+    )
+    (temporal_encoder): LTAE2dtiny(
+      (inconv): Conv1d(128, 256, kernel_size=(1,), stride=(1,))
+      (positional_encoder): PositionalEncoder()
+      (attention_heads): MultiHeadAttentionSmall(
+        (fc1_k): Linear(in_features=256, out_features=64, bias=True)
+        (attention): ScaledDotProductAttentionSmall(
+          (softmax): Softmax(dim=2)
+        )
+      )
+      (in_norm): GroupNorm(16, 128, eps=1e-05, affine=True, bias=True)
+    )
+    (temporal_aggregator): Compact_Temporal_Aggregator(
+      (attn_dropout): Dropout(p=0.1, inplace=False)
+    )
+    (out_block): ModuleList(
+      (0-4): 5 x MBConv(
+        (conv): PreNorm(
+          (norm): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          (fn): Sequential(
+            (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+            (2): GELU(approximate='none')
+            (3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=256, bias=False, padding_mode=reflect)
+            (4): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+            (5): GELU(approximate='none')
+            (6): SE(
+              (avg_pool): AdaptiveAvgPool2d(output_size=1)
+              (fc): Sequential(
+                (0): Linear(in_features=256, out_features=32, bias=False)
+                (1): GELU(approximate='none')
+                (2): Linear(in_features=32, out_features=256, bias=False)
+                (3): Sigmoid()
+              )
+            )
+            (7): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (8): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+          )
+        )
+      )
+    )
+    (out_conv): ConvBlock(
+      (conv): ConvLayer(
+        (conv): Sequential(
+          (0): Conv2d(128, 26, kernel_size=(1, 1), stride=(1, 1), padding_mode=reflect)
+        )
+      )
+    )
+  )
+)
+
+EPOCH 1/2
+  0%|          | 0/64 [00:00<?, ?it/s]/local/s5028140/venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  0%|          | 0/64 [01:10<?, ?it/s]
+Traceback (most recent call last):
+  File "/local/s5028140/code/UnCRtainTS/model/train_reconstruct.py", line 777, in <module>
+    main(config)
+  File "/local/s5028140/code/UnCRtainTS/model/train_reconstruct.py", line 695, in main
+    train_metrics = iterate(
+                    ^^^^^^^^
+  File "/local/s5028140/code/UnCRtainTS/model/train_reconstruct.py", line 363, in iterate
+    model.optimize_parameters() # not using model.forward() directly
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/local/s5028140/code/UnCRtainTS/model/src/backbones/base_model.py", line 137, in optimize_parameters
+    self.backward_G()
+  File "/local/s5028140/code/UnCRtainTS/model/src/backbones/base_model.py", line 85, in backward_G
+    self.loss_G.backward()
+  File "/local/s5028140/venv/lib/python3.12/site-packages/torch/_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "/local/s5028140/venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "/local/s5028140/venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 1113, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/warnings.py", line 419, in __init__
+    def __init__(self, message, category, filename, lineno, file=None,
+
+KeyboardInterrupt
