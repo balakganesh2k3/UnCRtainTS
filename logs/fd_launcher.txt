@@ -1,0 +1,5 @@
+=== start fd_full_warm Wed Dec  2 11:08:04 AM CET 2026
+=== end   fd_full_warm Wed Dec  2 04:49:38 PM CET 2026
+=== start fd_diag_ctrl Wed Dec  2 04:49:38 PM CET 2026
+=== end   fd_diag_ctrl Wed Dec  2 10:32:02 PM CET 2026
+FD_ALL_FINISHED

@@ -1,0 +1,3 @@
+nohup: ignoring input
+=== start fd_full_scratch Thu Dec  3 09:12:05 AM CET 2026
+=== end   fd_full_scratch Thu Dec  3 02:46:26 PM CET 2026

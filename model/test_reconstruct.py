@@ -92,7 +92,7 @@ def main(config):
     else:
         imported_path  = None if any((config.min_cov!=0, config.max_cov!=1)) else import_from_path('test', config)
         dt_test        = SEN12MSCRTS(os.path.expanduser(config.root2), split='test', region=config.region, sample_type=config.sample_type , n_input_samples=config.input_t, 
-                                import_data_path=imported_path, sampler='fixed', custom_samples=None if not config.use_custom else custom)
+                                import_data_path=imported_path, sampler='fixed', min_cov=config.min_cov, max_cov=config.max_cov, custom_samples=None if not config.use_custom else custom)
     
     dt_test     = torch.utils.data.Subset(dt_test, range(0, min(config.max_samples_count, len(dt_test))))
     test_loader = torch.utils.data.DataLoader(dt_test, batch_size=config.batch_size, shuffle=False)
