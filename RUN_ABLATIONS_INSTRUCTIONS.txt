@@ -1,0 +1,20 @@
+ABLATION HANDOFF  (run from /local/$USER/code/UnCRtainTS)
+Needs: repo cloned, venv at /local/$USER/venv, data at /local/$USER/data/SEN12MSCRTS,
+       checkpoint at /local/$USER/ckpt/model.pth.tar, a free GPU (check nvidia-smi).
+
+1) Copy files:  check_leak.py, apply_loader_fix.py -> repo root ; run_ablations.sh, summarize_ablations.py -> model/
+2) cd /local/$USER/code/UnCRtainTS && git pull
+   python apply_loader_fix.py
+   python check_leak.py --root /local/$USER/data/SEN12MSCRTS --step 5 | tee logs/leak_check.txt
+   -> last line must be: all splits leak-free   (stop and tell Anjali otherwise)
+3) cd model && mkdir -p results_preleak && mv results/fd_* results/abl_* results_preleak/ 2>/dev/null
+4) tmux new -s abl
+   source /local/$USER/venv/bin/activate
+   ONLY="v2_diag v2_full v2_noclip v2_noinit v2_nobn v2_beta" N=800 E=5 MAXPAR=2 GPUS="0 1" DRYRUN=1 bash run_ablations.sh base stab loss   # expect jobs=6
+   ONLY="v2_diag v2_full v2_noclip v2_noinit v2_nobn v2_beta" N=800 E=5 MAXPAR=2 GPUS="0 1" bash run_ablations.sh base stab loss | tee ../logs/ablation_v2.out
+   (one GPU: GPUS="0" MAXPAR=1).  Detach: Ctrl+B then D.
+5) Monitor: tail ../logs/ablation_v2.out ; ls results | grep v2_ ; grep -l DIVERGED ../logs/*v2*.txt
+   A DIVERGED run is a valid result - do not rerun it.
+6) When done, send back: logs/leak_check.txt, logs/ablation_v2.csv, logs/eval_cov_v2.txt (if made),
+   model/results/v2_*/test_metrics.json and conf.json, logs/v2_*.txt
+   (summary again by hand: python summarize_ablations.py v2 results ../logs)
