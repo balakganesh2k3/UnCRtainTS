@@ -311,7 +311,7 @@ class SEN12MSCRTS(Dataset):
         coverage_idx = np.argsort(coverage)
         cloudless_idx = coverage_idx[0] # take the (earliest) least cloudy sample
         # take the first n_input_t samples with cloud coverage e.g. in [0.1, 0.5], ...
-        inputs_idx = [pdx for pdx, perc in enumerate(coverage) if perc >= self.min_cov and perc <= self.max_cov][:self.n_input_t]
+        inputs_idx = [pdx for pdx, perc in enumerate(coverage) if perc >= self.min_cov and perc <= self.max_cov and pdx != cloudless_idx][:self.n_input_t]
         if len(inputs_idx) < self.n_input_t:
             # ... if not exists then take the first n_input_t samples (except target patch)
             inputs_idx = [pdx for pdx in range(len(coverage)) if pdx!=cloudless_idx][:self.n_input_t]

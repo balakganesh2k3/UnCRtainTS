@@ -1,0 +1,151 @@
+/local/s5028140/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/local/s5028140/code/UnCRtainTS/data/dataLoader.py:211: UserWarning: Randomly sampling targets, but remember to change seed if desiring different samples across models!
+  warnings.warn(f'Randomly sampling targets, but remember to change seed if desiring different samples across models!')
+Namespace(model='uncrtaints', experiment_name='v2_nobn', res_dir='./results', plot_every=-1, export_every=-1, resume_at=0, encoder_widths=[128], decoder_widths=[128, 128, 128, 128, 128], out_conv=[104], mean_nonLinearity=True, var_nonLinearity='softplus', agg_mode='att_group', encoder_norm='group', decoder_norm='batch', block_type='mbconv', padding_mode='reflect', pad_value=0, n_head=16, d_model=256, positional_encoding=True, d_k=4, low_res_size=32, use_v=False, num_workers=20, rdm_seed=1, device='cuda', display_step=10, loss='MGNLL', resume_from=False, unfreeze_after=2, epochs=5, batch_size=1, chunk_size=None, lr=0.0001, gamma=1.0, val_every=1, val_after=0, use_sar=True, pretrain=False, input_t=3, ref_date='2014-04-03', sample_type='cloudy_cloudfree', vary_samples=True, min_cov=0.0, max_cov=1.0, root1='/local/s5028140/data/SEN12MSCRTS', root2='/local/s5028140/data/SEN12MSCRTS', root3='/home/data/SEN12MSCR', precomputed='/home/code/UnCRtainTS/util/precomputed', region='asiaWest', eval_region='asiaWest', max_samples_count=800, max_samples_frac=1.0, profile=False, trained_checkp='/local/s5028140/ckpt/model.pth.tar', covmode='full', scale_by=10.0, cov_init_sigma=0.05, cov_init_scale=0.01, cov_lr_mult=1.0, grad_clip=1.0, beta_nll=0.0, mean_only_epochs=0, bn_eval=False, skip_nonfinite=True, max_nonfinite=300, separate_out=False, weight_folder='./results', use_custom=False, load_config='', pid=27610)
+
+Data pairings are computed on the fly. Note. Pre-computing may speed up data loading
+
+Processing paths for train split of region asiaWest
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 36157.79it/s]
+  0%|          | 0/14 [00:00<?, ?it/s]100%|██████████| 14/14 [00:00<00:00, 310689.19it/s]
+  0%|          | 0/21 [00:00<?, ?it/s] 24%|██▍       | 5/21 [00:00<00:00, 29.84it/s] 43%|████▎     | 9/21 [00:00<00:00, 24.65it/s] 57%|█████▋    | 12/21 [00:00<00:00, 21.17it/s]100%|██████████| 21/21 [00:00<00:00, 39.52it/s]
+  0%|          | 0/17 [00:00<?, ?it/s] 47%|████▋     | 8/17 [00:00<00:00, 42.82it/s] 76%|███████▋  | 13/17 [00:00<00:00, 33.40it/s]100%|██████████| 17/17 [00:00<00:00, 28.60it/s]100%|██████████| 17/17 [00:00<00:00, 30.87it/s]
+
+Data pairings are computed on the fly. Note. Pre-computing may speed up data loading
+
+Processing paths for val split of region asiaWest
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 55924.05it/s]
+  0%|          | 0/14 [00:00<?, ?it/s] 79%|███████▊  | 11/14 [00:00<00:00, 60.73it/s]100%|██████████| 14/14 [00:00<00:00, 77.22it/s]
+  0%|          | 0/21 [00:00<?, ?it/s]100%|██████████| 21/21 [00:00<00:00, 384630.50it/s]
+  0%|          | 0/17 [00:00<?, ?it/s]100%|██████████| 17/17 [00:00<00:00, 419430.40it/s]
+
+Data pairings are computed on the fly. Note. Pre-computing may speed up data loading
+
+Processing paths for test split of region asiaWest
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 71089.90it/s]
+  0%|          | 0/14 [00:00<?, ?it/s] 43%|████▎     | 6/14 [00:00<00:00, 30.43it/s]100%|██████████| 14/14 [00:00<00:00, 70.94it/s]
+  0%|          | 0/21 [00:00<?, ?it/s]100%|██████████| 21/21 [00:00<00:00, 425509.10it/s]
+  0%|          | 0/17 [00:00<?, ?it/s]100%|██████████| 17/17 [00:00<00:00, 402842.76it/s]
+Train 800, Val 270, Test 300
+
+
+Trainable layers:
+	netG.in_conv.conv.conv.0.weight
+	netG.in_conv.conv.conv.0.bias
+	netG.in_conv.conv.conv.1.weight
+	netG.in_conv.conv.conv.1.bias
+	netG.in_block.0.conv.norm.weight
+	netG.in_block.0.conv.norm.bias
+	netG.in_block.0.conv.fn.0.weight
+	netG.in_block.0.conv.fn.1.weight
+	netG.in_block.0.conv.fn.1.bias
+	netG.in_block.0.conv.fn.3.weight
+	netG.in_block.0.conv.fn.4.weight
+	netG.in_block.0.conv.fn.4.bias
+	netG.in_block.0.conv.fn.6.fc.0.weight
+	netG.in_block.0.conv.fn.6.fc.2.weight
+	netG.in_block.0.conv.fn.7.weight
+	netG.in_block.0.conv.fn.8.weight
+	netG.in_block.0.conv.fn.8.bias
+	netG.temporal_encoder.inconv.weight
+	netG.temporal_encoder.inconv.bias
+	netG.temporal_encoder.attention_heads.Q
+	netG.temporal_encoder.attention_heads.fc1_k.weight
+	netG.temporal_encoder.attention_heads.fc1_k.bias
+	netG.temporal_encoder.in_norm.weight
+	netG.temporal_encoder.in_norm.bias
+	netG.out_block.0.conv.norm.weight
+	netG.out_block.0.conv.norm.bias
+	netG.out_block.0.conv.fn.0.weight
+	netG.out_block.0.conv.fn.1.weight
+	netG.out_block.0.conv.fn.1.bias
+	netG.out_block.0.conv.fn.3.weight
+	netG.out_block.0.conv.fn.4.weight
+	netG.out_block.0.conv.fn.4.bias
+	netG.out_block.0.conv.fn.6.fc.0.weight
+	netG.out_block.0.conv.fn.6.fc.2.weight
+	netG.out_block.0.conv.fn.7.weight
+	netG.out_block.0.conv.fn.8.weight
+	netG.out_block.0.conv.fn.8.bias
+	netG.out_block.1.conv.norm.weight
+	netG.out_block.1.conv.norm.bias
+	netG.out_block.1.conv.fn.0.weight
+	netG.out_block.1.conv.fn.1.weight
+	netG.out_block.1.conv.fn.1.bias
+	netG.out_block.1.conv.fn.3.weight
+	netG.out_block.1.conv.fn.4.weight
+	netG.out_block.1.conv.fn.4.bias
+	netG.out_block.1.conv.fn.6.fc.0.weight
+	netG.out_block.1.conv.fn.6.fc.2.weight
+	netG.out_block.1.conv.fn.7.weight
+	netG.out_block.1.conv.fn.8.weight
+	netG.out_block.1.conv.fn.8.bias
+	netG.out_block.2.conv.norm.weight
+	netG.out_block.2.conv.norm.bias
+	netG.out_block.2.conv.fn.0.weight
+	netG.out_block.2.conv.fn.1.weight
+	netG.out_block.2.conv.fn.1.bias
+	netG.out_block.2.conv.fn.3.weight
+	netG.out_block.2.conv.fn.4.weight
+	netG.out_block.2.conv.fn.4.bias
+	netG.out_block.2.conv.fn.6.fc.0.weight
+	netG.out_block.2.conv.fn.6.fc.2.weight
+	netG.out_block.2.conv.fn.7.weight
+	netG.out_block.2.conv.fn.8.weight
+	netG.out_block.2.conv.fn.8.bias
+	netG.out_block.3.conv.norm.weight
+	netG.out_block.3.conv.norm.bias
+	netG.out_block.3.conv.fn.0.weight
+	netG.out_block.3.conv.fn.1.weight
+	netG.out_block.3.conv.fn.1.bias
+	netG.out_block.3.conv.fn.3.weight
+	netG.out_block.3.conv.fn.4.weight
+	netG.out_block.3.conv.fn.4.bias
+	netG.out_block.3.conv.fn.6.fc.0.weight
+	netG.out_block.3.conv.fn.6.fc.2.weight
+	netG.out_block.3.conv.fn.7.weight
+	netG.out_block.3.conv.fn.8.weight
+	netG.out_block.3.conv.fn.8.bias
+	netG.out_block.4.conv.norm.weight
+	netG.out_block.4.conv.norm.bias
+	netG.out_block.4.conv.fn.0.weight
+	netG.out_block.4.conv.fn.1.weight
+	netG.out_block.4.conv.fn.1.bias
+	netG.out_block.4.conv.fn.3.weight
+	netG.out_block.4.conv.fn.4.weight
+	netG.out_block.4.conv.fn.4.bias
+	netG.out_block.4.conv.fn.6.fc.0.weight
+	netG.out_block.4.conv.fn.6.fc.2.weight
+	netG.out_block.4.conv.fn.7.weight
+	netG.out_block.4.conv.fn.8.weight
+	netG.out_block.4.conv.fn.8.bias
+	netG.out_conv.conv.conv.0.weight
+	netG.out_conv.conv.conv.0.bias
+	netG.out_conv_cov.conv.conv.0.weight
+	netG.out_conv_cov.conv.conv.0.bias
+Traceback (most recent call last):
+  File "/local/s5028140/code/UnCRtainTS/model/train_reconstruct.py", line 778, in <module>
+    main(config)
+  File "/local/s5028140/code/UnCRtainTS/model/train_reconstruct.py", line 631, in main
+    model = model.to(device)
+            ^^^^^^^^^^^^^^^^
+  File "/local/s5028140/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1392, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/local/s5028140/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/local/s5028140/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/local/s5028140/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/local/s5028140/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/local/s5028140/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+           ^^^^^
+  File "/local/s5028140/venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 616, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: No CUDA GPUs are available

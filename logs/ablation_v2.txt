@@ -1,0 +1,9 @@
+run	status	RMSE	PSNR	SSIM	SAM	UCE SE	AUCE SE
+beta	failed or running	-	-	-	-	-	-
+diag	failed or running	-	-	-	-	-	-
+full	failed or running	-	-	-	-	-	-
+nobn	failed or running	-	-	-	-	-	-
+noclip	failed or running	-	-	-	-	-	-
+noinit	failed or running	-	-	-	-	-	-
+
+written: ../logs/ablation_v2.csv

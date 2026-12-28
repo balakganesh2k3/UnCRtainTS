@@ -1,15 +1,3 @@
-"""
-Full-covariance (Cholesky) Gaussian NLL for UnCRtainTS, C = 13 bands.
-
-The network predicts K = C*(C+1)/2 = 91 RAW values per pixel. They fill the lower
-triangle of L (row-major, torch.tril_indices order). Diagonal entries go through
-softplus + eps so they are strictly positive; off-diagonal entries stay raw.
-Sigma = L L^T is then symmetric positive definite by construction.
-
-NLL per pixel = 0.5 * ||L^-1 (y - mu)||^2 + sum_i log L_ii  (+ 0.5*C*log(2*pi))
-Optional beta-NLL (Seitzer et al. 2022): each pixel's NLL is weighted by
-(geometric-mean variance, detached)^beta. beta = 0 is the plain NLL.
-"""
 import math
 import torch
 import torch.nn.functional as F
@@ -45,11 +33,7 @@ def cholesky_to_covar(L):
 
 
 def full_nll(mean, raw, target, mask=None, C=13, eps=1e-4, const=True, reduction='mean', beta=0.0):
-    """
-    mean, target: [B, C, H, W]; raw: [B, K, H, W]; mask (optional): [B, H, W] or [B, 1, H, W],
-    1 = pixel contributes. Returns NLL per pixel (scalar for 'mean', [B,H,W] for 'none').
-    Computed in float32 for stability.
-    """
+
     mean, raw, target = mean.float(), raw.float(), target.float()
     L = raw_to_cholesky(raw, C, eps)                    # [B, H, W, C, C]
     res = (target - mean).permute(0, 2, 3, 1).unsqueeze(-1)   # [B, H, W, C, 1]

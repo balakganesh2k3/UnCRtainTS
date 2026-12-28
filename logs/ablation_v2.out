@@ -1,0 +1,24 @@
+TAG=v2  N=800  E=5  MAXPAR=1  GPUS=0  jobs=6
+=== start v2_diag on gpu 0  Sun Dec 27 02:05:53 PM CET 2026
+=== end   v2_diag rc=1  Sun Dec 27 02:05:58 PM CET 2026
+=== start v2_full on gpu 0  Sun Dec 27 02:06:03 PM CET 2026
+=== end   v2_full rc=1  Sun Dec 27 02:06:07 PM CET 2026
+=== start v2_noclip on gpu 0  Sun Dec 27 02:06:13 PM CET 2026
+=== end   v2_noclip rc=1  Sun Dec 27 02:06:17 PM CET 2026
+=== start v2_noinit on gpu 0  Sun Dec 27 02:06:23 PM CET 2026
+=== end   v2_noinit rc=1  Sun Dec 27 02:06:27 PM CET 2026
+=== start v2_nobn on gpu 0  Sun Dec 27 02:06:33 PM CET 2026
+=== end   v2_nobn rc=1  Sun Dec 27 02:06:37 PM CET 2026
+=== start v2_beta on gpu 0  Sun Dec 27 02:06:43 PM CET 2026
+=== end   v2_beta rc=1  Sun Dec 27 02:06:47 PM CET 2026
+=== summary
+run	status	RMSE	PSNR	SSIM	SAM	UCE SE	AUCE SE
+beta	failed or running	-	-	-	-	-	-
+diag	failed or running	-	-	-	-	-	-
+full	failed or running	-	-	-	-	-	-
+nobn	failed or running	-	-	-	-	-	-
+noclip	failed or running	-	-	-	-	-	-
+noinit	failed or running	-	-	-	-	-	-
+
+written: ../logs/ablation_v2.csv
+ABLATIONS_FINISHED

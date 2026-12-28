@@ -17,22 +17,7 @@ class BaseModel(nn.Module):
         self.frozen     = False     # no parameters are frozen
         self.len_epoch  = 0         # steps of one epoch
 
-        # temporarily rescale model inputs & outputs by constant factor, e.g. from [0,1] to [0,100],
-        #       to deal with numerical imprecision issues closeby 0 magnitude (and their inverses)
-        #       --- convert inputs, mean & variance predictions to original scale again after NLL loss is computed
-        # note: this may also require adjusting the range of output nonlinearities in the generator network,
-        #       i.e. out_mean, out_var and diag_var
-
-        #   -------------- set input via set_input and call forward ---------------
-        # inputs self.real_A & self.real_B  set in set_input            by * self.scale_by
-        #   ------------------------------ then scale -----------------------------
-        # output self.fake_B will automatically get scaled              by ''
-        #   ------------------- then compute loss via get_loss_G ------------------
-        # output self.netG.variance  will automatically get scaled      by * self.scale_by**2
-        #   ----------------------------- then rescale ----------------------------
-        # inputs self.real_A & self.real_B  set in set_input            by * 1/self.scale_by
-        # output self.fake_B                set in self.forward         by * 1/self.scale_by
-        # output self.netG.variance         set in get_loss_G           by * 1/self.scale_by**2
+        
         self.scale_by  = config.scale_by                    # temporarily rescale model inputs by constant factor, e.g. from [0,1] to [0,100]
 
         # fetch generator
@@ -131,11 +116,8 @@ class BaseModel(nn.Module):
     def optimize_parameters(self):
         self.forward()
         del self.real_A
-
-        # update G
         self.optimizer_G.zero_grad() 
         self.backward_G()
-        # gradient norm (always recorded, to spot blow-ups); clip only if --grad_clip > 0
         clip = getattr(self.config, 'grad_clip', 0.0)
         self.grad_norm = torch.nn.utils.clip_grad_norm_(self.netG.parameters(), clip if clip > 0 else float('inf'))
         finite = bool(torch.isfinite(self.loss_G.detach())) and bool(torch.isfinite(self.grad_norm))

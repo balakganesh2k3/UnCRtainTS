@@ -1,4 +1,4 @@
-"""Run from UnCRtainTS/model:  python test_full_nll.py   (needs only torch). All checks must print OK."""
+
 import math, torch
 from src.full_nll import raw_to_cholesky, cholesky_to_covar, full_nll, n_tril
 

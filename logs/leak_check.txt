@@ -1,0 +1,30 @@
+
+Data pairings are computed on the fly. Note. Pre-computing may speed up data loading
+
+Processing paths for train split of region asiaWest
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 29330.80it/s]
+  0%|          | 0/14 [00:00<?, ?it/s]100%|██████████| 14/14 [00:00<00:00, 304250.03it/s]
+  0%|          | 0/21 [00:00<?, ?it/s] 24%|██▍       | 5/21 [00:00<00:00, 26.40it/s] 43%|████▎     | 9/21 [00:00<00:00, 21.69it/s] 57%|█████▋    | 12/21 [00:00<00:00, 18.91it/s]100%|██████████| 21/21 [00:00<00:00, 35.18it/s]
+  0%|          | 0/17 [00:00<?, ?it/s] 47%|████▋     | 8/17 [00:00<00:00, 38.70it/s] 71%|███████   | 12/17 [00:00<00:00, 27.56it/s] 88%|████████▊ | 15/17 [00:00<00:00, 22.70it/s]100%|██████████| 17/17 [00:00<00:00, 28.58it/s]
+/local/s5028140/code/UnCRtainTS/data/dataLoader.py:105: UserWarning: Encountered a blank sample, defaulting to cloudy mask.
+  else:   warnings.warn(f'Encountered a blank sample, defaulting to cloudy mask.')
+train: checked 330 samples
+
+Data pairings are computed on the fly. Note. Pre-computing may speed up data loading
+
+Processing paths for val split of region asiaWest
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 33026.02it/s]
+  0%|          | 0/14 [00:00<?, ?it/s] 79%|███████▊  | 11/14 [00:00<00:00, 54.98it/s]100%|██████████| 14/14 [00:00<00:00, 69.94it/s]
+  0%|          | 0/21 [00:00<?, ?it/s]100%|██████████| 21/21 [00:00<00:00, 264505.66it/s]
+  0%|          | 0/17 [00:00<?, ?it/s]100%|██████████| 17/17 [00:00<00:00, 352985.98it/s]
+val: checked 54 samples
+
+Data pairings are computed on the fly. Note. Pre-computing may speed up data loading
+
+Processing paths for test split of region asiaWest
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 29746.84it/s]
+  0%|          | 0/14 [00:00<?, ?it/s] 43%|████▎     | 6/14 [00:00<00:00, 26.76it/s]100%|██████████| 14/14 [00:00<00:00, 62.41it/s]
+  0%|          | 0/21 [00:00<?, ?it/s]100%|██████████| 21/21 [00:00<00:00, 417442.58it/s]
+  0%|          | 0/17 [00:00<?, ?it/s]100%|██████████| 17/17 [00:00<00:00, 371370.67it/s]
+test: checked 60 samples
+all splits leak-free

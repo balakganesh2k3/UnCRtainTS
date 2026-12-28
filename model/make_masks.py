@@ -1,8 +1,4 @@
-"""Save per-pixel cloud masks (and coverage) for the exported test samples.
-Run from UnCRtainTS/model/ on DSLab, AFTER the export (same --export_every and --max_samples_count).
-Output: <out>/mask-<idx>.npy  (H,W) float in [0,1] = share of the 3 input frames in which the pixel is cloudy
-        <out>/coverage.json   {idx: mean cloud coverage of the 3 inputs}
-"""
+
 import argparse, json, os, sys
 import numpy as np
 
