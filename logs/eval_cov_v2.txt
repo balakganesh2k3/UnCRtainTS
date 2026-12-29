@@ -1,0 +1,47 @@
+
+=== summary (reflectance units) ===
+
+diag  (30 images)
+bin        pixels      NLL  d2 mean  d2 med |r| pred |r| emp  NDVI68  NDVI95 68 noCov 95 noCov
+all        600000   -14.89    52.55   31.18    0.000   0.508   0.678   0.895    0.678    0.895
+clear     (no pixels)
+partial    320000    -7.72    66.77   39.54    0.000   0.475   0.595   0.809    0.595    0.809
+cloudy     299000   -21.85    38.37   25.43    0.000   0.689   0.767   0.983    0.767    0.983
+
+full  (30 images)
+bin        pixels      NLL  d2 mean  d2 med |r| pred |r| emp  NDVI68  NDVI95 68 noCov 95 noCov
+all        600000   -29.46    41.79   28.60    0.546   0.555   0.461   0.783    0.648    0.942
+clear     (no pixels)
+partial    320000   -22.77    54.55   35.32    0.537   0.463   0.569   0.801    0.668    0.897
+cloudy     299000   -36.09    28.81   23.49    0.559   0.762   0.350   0.764    0.627    0.986
+
+noclip  (30 images)
+bin        pixels      NLL  d2 mean  d2 med |r| pred |r| emp  NDVI68  NDVI95 68 noCov 95 noCov
+all        600000   -26.10    20.54    6.09    0.449   0.569   0.725   0.965    0.915    0.996
+clear     (no pixels)
+partial    320000   -20.69    33.29   14.33    0.469   0.571   0.721   0.938    0.881    0.993
+cloudy     299000   -31.35     8.02    3.77    0.431   0.655   0.723   0.987    0.943    0.998
+
+noinit  (30 images)
+bin        pixels      NLL  d2 mean  d2 med |r| pred |r| emp  NDVI68  NDVI95 68 noCov 95 noCov
+all        600000   -18.61    36.85   14.67    0.495   0.573   0.602   0.908    0.778    0.996
+clear     (no pixels)
+partial    320000   -11.13    56.76   24.70    0.495   0.430   0.718   0.932    0.831    0.993
+cloudy     299000   -25.99    16.97   10.92    0.523   0.858   0.484   0.881    0.726    0.999
+
+nobn  (30 images)
+bin        pixels      NLL  d2 mean  d2 med |r| pred |r| emp  NDVI68  NDVI95 68 noCov 95 noCov
+all        600000   -21.30    50.29   24.43    0.504   0.583   0.434   0.697    0.559    0.867
+clear     (no pixels)
+partial    320000   -10.82    72.66   39.09    0.478   0.479   0.520   0.781    0.628    0.877
+cloudy     299000   -31.46    27.41   18.71    0.527   0.760   0.345   0.611    0.488    0.857
+
+beta  (30 images)
+bin        pixels      NLL  d2 mean  d2 med |r| pred |r| emp  NDVI68  NDVI95 68 noCov 95 noCov
+all        600000   -26.64    40.60   20.44    0.610   0.533   0.647   0.877    0.792    0.960
+clear     (no pixels)
+partial    320000   -18.86    57.78   32.83    0.614   0.505   0.565   0.802    0.710    0.928
+cloudy     299000   -34.07    23.84   16.04    0.604   0.717   0.727   0.952    0.875    0.990
+
+Calibrated: d2 mean about 13, d2 median about 12.34, NDVI68 about 0.683, NDVI95 about 0.950.
+heatmaps saved in eval_out_v2

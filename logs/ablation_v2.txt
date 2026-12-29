@@ -1,9 +1,9 @@
 run	status	RMSE	PSNR	SSIM	SAM	UCE SE	AUCE SE
-beta	failed or running	-	-	-	-	-	-
-diag	failed or running	-	-	-	-	-	-
-full	failed or running	-	-	-	-	-	-
-nobn	failed or running	-	-	-	-	-	-
-noclip	failed or running	-	-	-	-	-	-
-noinit	failed or running	-	-	-	-	-	-
+beta	ok	0.0509	26.692	0.797	13.509	0.0496	0.6895
+diag	ok	0.0509	26.795	0.801	13.618	0.0159	0.2017
+full	ok	0.0501	26.787	0.799	13.761	0.0106	0.0710
+nobn	ok	0.0682	24.538	0.758	16.881	2.1119	10.5985
+noclip	ok	0.0500	26.943	0.804	13.181	0.0180	0.1417
+noinit	ok	0.0564	25.787	0.780	15.649	0.0365	0.4242
 
 written: ../logs/ablation_v2.csv

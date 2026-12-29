@@ -1,0 +1,5 @@
+TAG=v2  N=800  E=5  MAXPAR=1  GPUS=0  jobs=3
+=== start v2_diag_s2 on gpu 0  Tue Dec 29 01:39:23 PM CET 2026
+=== end   v2_diag_s2 rc=0  Tue Dec 29 04:56:42 PM CET 2026
+=== exported v2_diag_s2 rc=0
+=== start v2_full_s2 on gpu 0  Tue Dec 29 05:11:34 PM CET 2026
